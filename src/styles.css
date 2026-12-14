@@ -1,4 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Manrope:wght@400..800&family=Space+Grotesk:wght@400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Space+Grotesk:wght@400..700&display=swap');
+
+@font-face {
+  font-family: Cairo;
+  src: url('/fonts/cairo.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+}
 
 :root {
   color-scheme: light;
@@ -14,7 +21,6 @@
   --line: #d9d0d2;
   --display: 'Space Grotesk', 'Trebuchet MS', sans-serif;
   --body-font: 'Manrope', Arial, sans-serif;
-  --mono: 'IBM Plex Mono', Consolas, monospace;
   --font-hero: clamp(3.1rem, 6.2vw, 5.4rem);
   --font-section: clamp(2.55rem, 5vw, 4.55rem);
   --gutter: clamp(20px, 7.22vw, 104px);
@@ -36,21 +42,39 @@ h3 { margin-bottom: .4em; }
 .section { padding-block: clamp(54px, 6.5vw, 94px); }
 .section-header { margin-bottom: clamp(26px, 4vw, 48px); }
 .section-header > p:not(.eyebrow) { max-width: 660px; margin-bottom: 0; font-size: clamp(.95rem, 2vw, 1.15rem); color: var(--body); }
-.eyebrow { display: block; font: 500 .72rem / 1.35 var(--mono); letter-spacing: .085em; text-transform: uppercase; color: var(--wine); margin: 0 0 1.05rem; }
-.button { display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 50px; padding: 0 16px; border: 1px solid transparent; border-radius: 7px; text-decoration: none; font-size: .9rem; font-weight: 800; line-height: 1.2; transition: background .2s, color .2s, border-color .2s; }
-.button span { font-size: 1.15rem; }
+.eyebrow { display: block; font: 800 .8rem / 1.4 var(--body-font); letter-spacing: .025em; color: var(--wine); margin: 0 0 1.05rem; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 16px; border: 1px solid transparent; border-radius: 7px; text-decoration: none; font-size: .9rem; font-weight: 800; line-height: 1.2; transition: background .2s, color .2s, border-color .2s; }
 .button-wine { background: var(--wine); color: var(--white); }
 .button-wine:hover { background: #731e44; }
 .button-rose { color: var(--ink); background: var(--pink); }
 .button-rose:hover { background: #f1c7d4; }
-.skip-link { position: fixed; z-index: 20; top: 8px; left: 8px; padding: 10px 15px; background: var(--white); color: var(--wine); translate: 0 -160%; }
+.skip-link { position: fixed; z-index: 20; top: 8px; inset-inline-start: 8px; padding: 10px 15px; background: var(--white); color: var(--wine); translate: 0 -160%; }
 .skip-link:focus { translate: 0 0; }
 
 @media (max-width: 760px) {
-  :root { --gutter: 22px; --font-hero: clamp(2.7rem, 12vw, 3.7rem); }
+  @font-face {
+  font-family: Cairo;
+  src: url('/fonts/cairo.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+:root { --gutter: 22px; --font-hero: clamp(2.7rem, 12vw, 3.7rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .button { transition: none; }
 }
+
+:root[lang="ar"] { --display: Cairo, Arial, sans-serif; --body-font: Cairo, Arial, sans-serif; }
+:root[lang="ar"] :is(h1, h2, h3) { letter-spacing: normal; line-height: 1.27; font-weight: 800; }
+:root[lang="ar"] .eyebrow { letter-spacing: normal; }
+:root[lang="ar"] :is(.art-name, .project-phone strong) { font-family: 'Space Grotesk', Arial, sans-serif; }
+.button-outline { border-color: #b399a6; background: #fdf8fa8c; color: var(--wine); }
+.button-outline:hover { border-color: var(--wine); background: #fff; }
+@media (max-width: 390px) {
+  :root { --gutter: 17px; }
+  :root[lang="ar"] { --font-hero: clamp(2.35rem, 11vw, 2.65rem); }
+}
+body:has(.drawer[open]) { overflow: hidden; }

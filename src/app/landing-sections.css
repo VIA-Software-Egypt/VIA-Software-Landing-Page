@@ -1,7 +1,4 @@
 .work { background: var(--silver); }
-.work-header { display: flex; align-items: end; justify-content: space-between; gap: 25px; }
-.work-header h2 { margin-bottom: 0; }
-.work-directory { flex: 0 0 auto; min-width: 155px; }
 .project { min-width: 0; background: var(--white); border-radius: 12px; overflow: hidden; }
 .featured { display: grid; grid-template-columns: 1.55fr 1fr; }
 .project-art { position: relative; isolation: isolate; min-height: 270px; overflow: hidden; background: linear-gradient(117deg, var(--project-background), var(--project-highlight)); color: var(--white); container-type: inline-size; }
@@ -32,12 +29,9 @@
 .project-summary { padding: 23px 20px 25px; }
 .project-summary .eyebrow { margin-bottom: 9px; }
 .project-summary h3 { font-size: clamp(1.6rem, 2.4vw, 2.05rem); }
-.project-summary h3 a { display: flex; justify-content: space-between; gap: 8px; align-items: center; text-decoration: none; }
+.project-summary h3 a { display: inline-block; text-decoration: none; }
 .project-summary h3 a:hover { color: var(--wine); }
-.project-summary h3 span { color: var(--wine); font-size: .8em; }
 .project-summary p:last-child { margin-bottom: 0; color: var(--body); font-size: .92rem; }
-.more-work { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 55px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--body); }
-.more-work a { color: var(--wine); font-weight: 800; text-underline-offset: 3px; }
 
 .services { background: var(--paper); }
 .service-list { border-bottom: 1px solid var(--line); }
@@ -64,7 +58,6 @@
 .contact p:not(.eyebrow) { color: #f7dde6; margin: 18px 0 26px; }
 .site-footer { background: var(--dark); color: var(--muted); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-block: 32px; }
-.footer-inner .wordmark, .footer-inner .wordmark span:last-child { color: var(--white); }
 .footer-inner nav { display: flex; flex-wrap: wrap; gap: 18px 34px; }
 .footer-inner nav a { font-weight: 800; font-size: .83rem; text-decoration: none; }
 .footer-inner nav a:hover { text-decoration: underline; }
@@ -75,8 +68,6 @@
   .project-tiles span { min-height: 40px; }
 }
 @media (max-width: 760px) {
-  .work-header { display: grid; align-items: start; gap: 15px; }
-  .work-directory { justify-self: start; }
   .featured { grid-template-columns: 1fr; }
   .featured-art { min-height: 255px; }
   .project-grid { grid-template-columns: 1fr; }
@@ -90,3 +81,35 @@
   .phases li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; }
   .contact::before { right: -260px; top: -215px; }
 }
+
+.project-card.featured .project-art, .featured .project-art { min-height: 320px; height: 100%; }
+img.featured-phone { padding: 0; aspect-ratio: 238 / 456; }
+.featured-art .small-phone { width: 25%; }
+.featured-art .featured-echo { left: 51%; }
+@media (max-width:760px) {
+  .project-card.featured .project-art, .featured .project-art { min-height: 245px; }
+}
+.project-art:is([data-project="paxi-go"], [data-project="nagah"]) .phone-banner {
+  background: radial-gradient(circle at 62% 40%, white 0 4%, var(--project-ink) 5% 11%, transparent 12%),
+    repeating-linear-gradient(27deg, transparent 0 17%, #fff9 18% 22%, transparent 23% 32%),
+    repeating-linear-gradient(112deg, var(--project-tint) 0 18%, #fff 19% 23%, var(--project-tint) 24% 36%);
+}
+.project-art:is([data-project="ulm-care"], [data-project="medcare"]) .phone-banner {
+  background: linear-gradient(white, white) 50% 50% / 29% 12% no-repeat,
+    linear-gradient(white, white) 50% 50% / 8% 46% no-repeat, var(--project-ink);
+}
+.project-art[data-project="skinalyze"] .phone-banner {
+  background: radial-gradient(ellipse at center, #ffffff68 0 28%, transparent 30% 42%, #ffffff80 43% 45%, transparent 46%), var(--project-ink);
+}
+.project-art[data-project="ava"] .phone-banner {
+  background: repeating-linear-gradient(90deg, #fff 0 5%, transparent 6% 14%) 50% 50% / 55% 39% no-repeat, var(--project-ink);
+}
+.project-art[data-project="alopr"] .phone-banner {
+  background: radial-gradient(circle at 28% 50%, #fff 0 11%, transparent 12%),
+    radial-gradient(circle at 50% 50%, #fffc 0 14%, transparent 15%),
+    radial-gradient(circle at 72% 50%, #fff9 0 11%, transparent 12%), var(--project-ink);
+}
+.project-art[data-project="adele"] .project-tiles span {
+  align-content: end; background: linear-gradient(155deg, #e0b3af, #fff0eb); color: #412636;
+}
+.project-art[data-project="adele"] .project-tiles span:nth-child(2) { background: linear-gradient(155deg, #b5828e, #f8d2d0); }

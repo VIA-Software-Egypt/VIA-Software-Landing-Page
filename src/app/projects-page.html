@@ -1,0 +1,36 @@
+<section class="portfolio-intro" aria-labelledby="portfolio-title">
+  <div class="wrap">
+    <a class="back-link" routerLink="/" fragment="work">{{ locale.text(['الصفحة الرئيسية', 'Back to home']) }}</a>
+    <h1 id="portfolio-title">{{ locale.text(['مشاريع VIA', 'Projects by VIA']) }}</h1>
+    <p>{{ locale.text(['تطبيقات ومنصات بنيناها للرعاية الصحية والنقل والتجارة وإدارة التشغيل.', 'Apps and platforms we built for healthcare, transport, commerce and day-to-day operations.']) }}</p>
+  </div>
+</section>
+<section class="section portfolio-body" aria-labelledby="portfolio-title">
+  <div class="wrap">
+    <div class="filters" role="group" [attr.aria-label]="locale.text(['صفّي المشاريع حسب المنصة', 'Filter projects by platform'])">
+      @for (option of filters; track option.id) {
+        <button type="button" [attr.aria-pressed]="filter() === option.id" (click)="filter.set(option.id)">
+          {{ locale.text(option.label) }}
+        </button>
+      }
+    </div>
+    <div class="portfolio-grid" aria-live="polite">
+      @for (project of visibleProjects(); track project.id) {
+        <article class="project project-card" [id]="project.id" [class.featured]="project.id === 'medcare' && filter() === 'all'">
+          <app-project-art [project]="project" [featured]="project.id === 'medcare' && filter() === 'all'" />
+          <div class="project-detail">
+            <p class="eyebrow">{{ locale.text(platformNames[project.platform]) }} <span aria-hidden="true">/</span> {{ locale.text(project.sector) }}</p>
+            <h2><bdi>{{ project.name }}</bdi></h2>
+            <p>{{ locale.text(project.description) }}</p>
+            <ul class="project-features" [attr.aria-label]="locale.text(['خصائص المشروع', 'Project features'])">
+              @for (feature of project.features; track feature) { <li>{{ locale.text(feature) }}</li> }
+            </ul>
+          </div>
+        </article>
+      }
+    </div>
+    <div class="portfolio-contact">
+      <a class="button button-wine" routerLink="/" fragment="contact">{{ locale.text(['كلمنا عن مشروعك', 'Tell us about your project']) }}</a>
+    </div>
+  </div>
+</section>

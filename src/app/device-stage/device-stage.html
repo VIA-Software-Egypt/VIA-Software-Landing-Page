@@ -1,30 +1,33 @@
-<div class="stage" [attr.data-platform]="activePlatform()" aria-hidden="true">
-  <img class="stage-rail" src="brand/workspace-rail.svg" width="730" height="530" alt="" fetchpriority="high" />
+<div class="stage" dir="ltr" [attr.data-platform]="activePlatform()" aria-hidden="true">
+  <img class="stage-rail" src="brand/workspace-rail.svg" width="730" height="530" alt="" fetchpriority="high">
 
   <div class="device phone">
     <div class="bezel">
-      <div class="screen">
-        <div class="tracking-heading"><span>‹</span> Tracking</div>
+      <div class="screen" [dir]="locale.language() === 'ar' ? 'rtl' : 'ltr'">
+        <div class="tracking-heading">{{ locale.text(['تتبّع الطلب', 'Tracking']) }}</div>
         <div class="tracking-steps">
           @for (step of tracking; track step.name; let i = $index) {
             <div class="tracking-step" [class.arrived]="i < 2">
-              <i></i><span><strong>{{ step.name }}</strong><small>{{ step.detail }}</small></span>
+              <i></i><span><strong>{{ locale.text(step.name) }}</strong><small>{{ locale.text(step.detail) }}</small></span>
             </div>
           }
         </div>
-        <span class="track-map">Track on map</span>
+        <span class="track-map">{{ locale.text(['شوف الخريطة', 'Track on map']) }}</span>
       </div>
     </div>
   </div>
 
   <div class="device desktop">
     <div class="bezel">
-      <div class="screen">
-        <strong class="desktop-heading">Overview</strong>
+      <div class="screen" [dir]="locale.language() === 'ar' ? 'rtl' : 'ltr'">
+        <strong class="desktop-heading">{{ locale.text(['نظرة عامة', 'Overview']) }}</strong>
         <div class="desktop-grid">
-          <div class="desktop-nav"><strong>Dashboard</strong><span>Orders</span><span>Products</span><span>Reports</span></div>
+          <div class="desktop-nav">
+            <strong>{{ locale.text(['لوحة الإدارة', 'Dashboard']) }}</strong>
+            <span>{{ locale.text(['الطلبات', 'Orders']) }}</span><span>{{ locale.text(['المنتجات', 'Products']) }}</span><span>{{ locale.text(['التقارير', 'Reports']) }}</span>
+          </div>
           <div class="chart">
-            <strong>Order activity</strong>
+            <strong>{{ locale.text(['حركة الطلبات', 'Order activity']) }}</strong>
             <div class="chart-columns">
               @for (height of chart; track height) { <i [style.height.%]="height"></i> }
             </div>
@@ -36,15 +39,15 @@
 
   <div class="device web">
     <div class="bezel">
-      <div class="screen">
-        <div class="web-toolbar"><i></i><strong>Storefront</strong><span>•••</span></div>
-        <strong class="store-heading">Your online store</strong>
+      <div class="screen" [dir]="locale.language() === 'ar' ? 'rtl' : 'ltr'">
+        <div class="web-toolbar"><i></i><strong>{{ locale.text(['المتجر', 'Storefront']) }}</strong><span>•••</span></div>
+        <strong class="store-heading">{{ locale.text(['متجرك أونلاين', 'Your online store']) }}</strong>
         <div class="store-products">
           @for (product of products; track product.name) {
             <div class="product">
-              <img [src]="product.asset" width="84" height="88" alt="" />
-              <strong>{{ product.name }}</strong>
-              <small>View product</small><b>+</b>
+              <img [src]="product.asset" width="84" height="88" alt="">
+              <strong>{{ locale.text(product.name) }}</strong>
+              <small>{{ locale.text(['عرض المنتج', 'View product']) }}</small><b>+</b>
             </div>
           }
         </div>

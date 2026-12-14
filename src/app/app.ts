@@ -1,33 +1,38 @@
-import { Component, signal } from '@angular/core';
-import { DeviceStage } from './device-stage/device-stage';
-import { IndustryExplorer } from './industry-explorer/industry-explorer';
-import {
-  contactUrl, featured, phases, platforms, projects, services, siteUrl, strengths,
-  type Platform,
-} from './landing-content';
+import { Component, inject, signal } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { contactUrl } from './landing-content';
+import { Locale, type Text } from './locale';
+
+interface NavLink {
+  path: string;
+  fragment?: string;
+  label: Text;
+}
 
 @Component({
   selector: 'app-root',
-  imports: [DeviceStage, IndustryExplorer],
+  imports: [RouterLink, RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
-  protected readonly platforms = platforms;
-  protected readonly activePlatform = signal<Platform>('web');
-  protected readonly menuOpen = signal(false);
-  protected readonly featured = featured;
-  protected readonly projects = projects;
-  protected readonly services = services;
-  protected readonly strengths = strengths;
-  protected readonly phases = phases;
-  protected readonly siteUrl = siteUrl;
+  protected readonly locale = inject(Locale);
   protected readonly contactUrl = contactUrl;
+  protected readonly menuOpen = signal(false);
+  protected readonly links: readonly NavLink[] = [
+    { path: '/', fragment: 'solutions', label: ['الحلول', 'Solutions'] },
+    { path: '/projects', label: ['المشاريع', 'Projects'] },
+    { path: '/', fragment: 'approach', label: ['طريقة شغلنا', 'Our approach'] },
+  ];
 
-  protected closeMenuOnEscape(event: KeyboardEvent, menuButton: HTMLButtonElement): void {
-    if (event.key === 'Escape' && this.menuOpen()) {
-      this.menuOpen.set(false);
-      menuButton.focus();
-    }
+  protected openMenu(drawer: HTMLDialogElement): void {
+    drawer.showModal();
+    this.menuOpen.set(true);
+  }
+
+  protected skipToMain(event: MouseEvent, main: HTMLElement): void {
+    event.preventDefault();
+    main.focus();
+    main.scrollIntoView();
   }
 }

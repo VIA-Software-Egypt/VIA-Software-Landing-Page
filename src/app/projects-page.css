@@ -1,0 +1,26 @@
+:host { display:block; }
+.portfolio-intro { position:relative; isolation:isolate; overflow:hidden; color:#fff6fa; background:radial-gradient(ellipse at 23% -10%, #783454 0, transparent 64%), #25111f; padding-block:clamp(36px, 7vw, 92px); }
+.portfolio-intro::after { content:''; z-index:-1; position:absolute; top:-65%; inset-inline-end:-17%; width:min(85vw, 690px); aspect-ratio:1; border-radius:50%; background:repeating-radial-gradient(circle, transparent 0 26px, #ecbfdc36 27px 28px); mask-image:radial-gradient(ellipse, #000 20%, transparent 68%); }
+.back-link { display:inline-flex; align-items:center; min-height:44px; color:#f0c5d5; font-weight:800; text-underline-offset:5px; }
+.portfolio-intro h1 { font-size:var(--font-hero); margin:12px 0 18px; }
+.portfolio-intro p { max-width:53ch; margin-bottom:0; font-size:clamp(1.02rem, 2.1vw, 1.22rem); color:#eedce5; }
+.portfolio-body { background:#f2eced; }
+.filters { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:24px; }
+.filters button { min-height:44px; min-width:65px; border:1px solid #bcaab4; padding:5px 15px; border-radius:100px; cursor:pointer; background:transparent; color:var(--wine); font-size:.88rem; font-weight:800; }
+.filters button:hover { background:#e6d5de; }
+.filters button[aria-pressed="true"] { background:var(--wine); color:#fff7fb; border-color:var(--wine); }
+.portfolio-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; }
+.project-card { border:1px solid #ded1d8; scroll-margin-top:20px; }
+.project-card:target { outline:2px solid #945471; outline-offset:3px; }
+.project-card.featured { grid-column:1/-1; }
+.project-detail { padding:clamp(19px, 3vw, 34px); align-content:center; }
+.project-detail .eyebrow { margin-bottom:10px; }
+.project-detail h2 { font-size:clamp(1.75rem, 3.65vw, 3.4rem); margin-bottom:7px; }
+.project-detail p:not(.eyebrow) { color:var(--body); }
+.project-features { display:flex; flex-wrap:wrap; gap:7px; margin:0; padding:0; list-style:none; }
+.project-features li { border:1px solid #e4d5dd; border-radius:7px; padding:3px 8px; color:#5e344d; font-size:.78rem; font-weight:750; }
+.portfolio-contact { display:flex; justify-content:center; padding-top:30px; }
+@media (max-width:650px) {
+  .portfolio-grid { grid-template-columns:1fr; gap:14px; }
+  .filters button { min-width:0; padding-inline:10px; font-size:.81rem; }
+}

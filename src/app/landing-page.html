@@ -1,0 +1,111 @@
+<div class="hero-shell">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ locale.text(['تطوير برمجيات مخصصة', 'Custom software studio']) }}</p>
+      <h1 id="hero-title">{{ locale.text(['شغلك كله.', 'Your business.']) }}<br>{{ locale.text(['على نفس الخط.', 'In sync.']) }}</h1>
+      <p class="hero-description">{{ locale.text(['من واجهة البيع لإدارة التشغيل، بنبني برمجيات تناسب طريقة شغلك.', 'From the storefront to the back office, we build software around the way you work.']) }}</p>
+      <div class="hero-actions">
+        <a class="button button-wine" routerLink="/" fragment="solutions">{{ locale.text(['اكتشف الحل المناسب', 'Find your solution']) }}</a>
+        <a class="button button-outline" routerLink="/" fragment="work">{{ locale.text(['شوف شغلنا', 'View our work']) }}</a>
+      </div>
+    </div>
+    <div class="hero-showcase">
+      <app-device-stage [activePlatform]="activePlatform()" />
+      <div class="platform-control" dir="ltr" [attr.aria-label]="locale.text(['اختار المنصة', 'Explore VIA across platforms'])" role="group">
+        @for (platform of platforms; track platform.id) {
+          <button type="button" [attr.aria-pressed]="activePlatform() === platform.id" (click)="activePlatform.set(platform.id)">{{ locale.text(platform.label) }}</button>
+        }
+      </div>
+      <p class="platform-caption" aria-live="polite">{{ locale.text(activeCaption()) }}</p>
+    </div>
+  </section>
+</div>
+
+<app-industry-explorer />
+
+<section class="work section" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="section-header">
+      <p class="eyebrow">{{ locale.text(['أعمال مختارة', 'Selected work']) }}</p>
+      <h2 id="work-title">{{ locale.text(['مشاريع نفّذناها', 'Software in action.']) }}</h2>
+    </div>
+    <article class="featured project">
+      <app-project-art [project]="featured" [featured]="true" />
+      <div class="featured-copy">
+        <p class="eyebrow">{{ locale.text(featured.sector) }}</p>
+        <h3><bdi>{{ featured.name }}</bdi></h3>
+        <p class="project-description">{{ locale.text(featured.description) }}</p>
+        <a class="button button-wine" routerLink="/projects" [fragment]="featured.id">{{ locale.text(['تفاصيل المشروع', 'Explore Medcare']) }}</a>
+      </div>
+    </article>
+    <div class="project-grid">
+      @for (project of selectedProjects; track project.id) {
+        <article class="project project-card">
+          <app-project-art [project]="project" />
+          <div class="project-summary">
+            <p class="eyebrow">{{ locale.text(project.sector) }}</p>
+            <h3><a routerLink="/projects" [fragment]="project.id"><bdi>{{ project.name }}</bdi></a></h3>
+            <p>{{ locale.text(project.description) }}</p>
+          </div>
+        </article>
+      }
+    </div>
+    <div class="directory-cta">
+      <a class="button button-wine" routerLink="/projects">{{ locale.text(['شوف كل المشاريع', 'View all projects']) }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="services section" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-header">
+      <p class="eyebrow">{{ locale.text(['خدماتنا', 'Services']) }}</p>
+      <h2 id="services-title">{{ locale.text(['بنطوّر إيه؟', 'What we build.']) }}</h2>
+      <p>{{ locale.text(['برمجيات لعملائك وفريقك وتفاصيل التشغيل اليومية.', 'The right software for your customers, your team and your day-to-day operations.']) }}</p>
+    </div>
+    <div class="service-list">
+      @for (service of services; track service.title) {
+        <article class="service-row">
+          <p class="eyebrow">{{ locale.text(service.channel) }}</p>
+          <h3>{{ locale.text(service.title) }}</h3><p>{{ locale.text(service.description) }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="approach section" id="approach" aria-labelledby="approach-title">
+  <div class="wrap">
+    <div class="why-grid">
+      <div class="section-header">
+        <p class="eyebrow">{{ locale.text(['ليه VIA؟', 'Why VIA']) }}</p>
+        <h2 id="approach-title">{{ locale.text(['برمجيات متقنة.', 'Good software.']) }}<br>{{ locale.text(['وخطوات واضحة.', 'A clear process.']) }}</h2>
+      </div>
+      <div class="strengths">
+        @for (strength of strengths; track strength.title) {
+          <article><h3>{{ locale.text(strength.title) }}</h3><p>{{ locale.text(strength.description) }}</p></article>
+        }
+      </div>
+    </div>
+    <div class="process">
+      <div class="section-header">
+        <h2>{{ locale.text(['من الفكرة لأول مستخدم', 'From idea to first user.']) }}</h2>
+      </div>
+      <ol class="phases">
+        @for (phase of phases; track phase.title; let i = $index) {
+          <li><span class="eyebrow" aria-hidden="true">0{{ i + 1 }}</span>
+            <div><h3>{{ locale.text(phase.title) }}</h3><p>{{ locale.text(phase.description) }}</p></div>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="contact section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact-inner">
+    <h2 id="contact-title">{{ locale.text(['عايز تبني إيه؟', 'What do you want to build?']) }}</h2>
+    <p>{{ locale.text(['احكيلنا عن شغلك وإيه اللي عايز تسهّله أو تطوّره.', 'Tell us about your business and the workflow you want to improve.']) }}</p>
+    <a class="button button-rose" [href]="contactUrl">{{ locale.text(['كلمنا عن مشروعك', 'Tell us about your project']) }}</a>
+  </div>
+</section>

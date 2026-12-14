@@ -94,7 +94,6 @@
 
 .phone .screen { background: linear-gradient(140deg, #64233f, #351122); color: #fff2f6; }
 .tracking-heading { padding: 1.4cqi 1.3cqi .8cqi; font-size: 1.95cqi; font-weight: 800; }
-.tracking-heading span { margin-right: .35cqi; font-size: 2.3cqi; }
 
 .tracking-steps {
   position: relative;
@@ -123,7 +122,7 @@
 
 .web-toolbar { display: flex; align-items: center; gap: 1.15cqi; padding: 1.55cqi 1.8cqi; font-size: 2.1cqi; background: #fffcfc; }
 .web-toolbar i { width: 1.55cqi; height: 1.18cqi; border: 1px solid #570d2a; border-top-width: 2px; border-radius: .23cqi; }
-.web-toolbar span { margin-left: auto; color: #6b5361; font-size: 1.43cqi; letter-spacing: .25cqi; }
+.web-toolbar span { margin-inline-start: auto; color: #6b5361; font-size: 1.43cqi; letter-spacing: .25cqi; }
 .store-heading { display: block; margin: 2.0cqi 2.0cqi 1.7cqi; font-family: var(--display); font-size: 3.55cqi; letter-spacing: -.04em; }
 .store-products { display: grid; grid-template-columns: 1fr 1fr; gap: 1.65cqi; padding: 0 2cqi; }
 .product { position: relative; padding: .5cqi 1.25cqi 1.2cqi; background: #ebe5e8; border-radius: 1.18cqi; }
