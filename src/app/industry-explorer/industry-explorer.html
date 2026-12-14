@@ -1,0 +1,50 @@
+<section class="industry section" id="solutions" aria-labelledby="industry-title">
+  <div class="wrap">
+    <div class="section-header">
+      <p class="eyebrow">Solutions by industry</p>
+      <h2 id="industry-title">What business are you in?</h2>
+      <p>Choose your industry to see what we could build for you.</p>
+    </div>
+
+    <div class="industry-control" role="group" aria-label="Choose your industry">
+      @for (option of industries; track option.id; let i = $index) {
+        <button type="button" [attr.aria-pressed]="i === activeIndex()" (click)="activeIndex.set(i)">{{ option.label }}</button>
+      }
+    </div>
+
+    <div class="industry-panel" [style.--accent]="industry().accent" [style.--tint]="industry().tint"
+      [style.--angle]="industry().angle">
+      <div class="industry-copy" aria-live="polite">
+        <p class="eyebrow">{{ industry().label }}</p>
+        <h3>{{ industry().title }}</h3>
+        <p class="industry-description">{{ industry().description }}</p>
+        <ul class="feature-list">
+          @for (feature of industry().features; track feature) { <li>{{ feature }}</li> }
+        </ul>
+      </div>
+
+      <div class="workspace-scene" aria-hidden="true">
+        <span class="workspace-orbits"></span>
+        <div class="workspace">
+          <div class="workspace-bar"><i></i><i></i><i></i><strong>{{ industry().workspace }}</strong></div>
+          <div class="workspace-layout">
+            <div class="workspace-nav">
+              @for (item of industry().navigation; track item; let i = $index) { <span [class.active]="i === 0">{{ item }}</span> }
+            </div>
+            <div class="workspace-main">
+              <div class="workspace-heading">
+                <strong>{{ industry().navigation[0] }}</strong><span>{{ industry().action }}</span>
+              </div>
+              @for (row of industry().rows; track row[0]) {
+                <div class="workspace-row"><i></i><div><strong>{{ row[0] }}</strong><small>{{ row[1] }}</small></div></div>
+              }
+            </div>
+          </div>
+        </div>
+        <span class="eyebrow scene-caption">Illustrative workspace</span>
+      </div>
+    </div>
+
+    <a class="button button-wine industry-cta" href="#contact">Discuss my project <span aria-hidden="true">→</span></a>
+  </div>
+</section>
