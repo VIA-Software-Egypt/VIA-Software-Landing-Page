@@ -1,36 +1,92 @@
 <section class="portfolio-intro" aria-labelledby="portfolio-title">
-  <div class="wrap">
-    <a class="back-link" routerLink="/" fragment="work">{{ locale.text(['الصفحة الرئيسية', 'Back to home']) }}</a>
+  <div class="wrap intro-inner">
+    <a class="back-link" routerLink="/" fragment="work">{{ locale.text(['الأعمال المختارة', 'Selected work']) }}</a>
     <h1 id="portfolio-title">{{ locale.text(['مشاريع VIA', 'Projects by VIA']) }}</h1>
-    <p>{{ locale.text(['تطبيقات ومنصات بنيناها للرعاية الصحية والنقل والتجارة وإدارة التشغيل.', 'Apps and platforms we built for healthcare, transport, commerce and day-to-day operations.']) }}</p>
+    <p>{{ locale.text(['تطبيقات ومنصات طوّرناها للرعاية الصحية والنقل والتجارة وإدارة العمليات.', 'Apps and platforms we built for healthcare, transport, commerce and operations.']) }}</p>
   </div>
 </section>
+
 <section class="section portfolio-body" aria-labelledby="portfolio-title">
   <div class="wrap">
-    <div class="filters" role="group" [attr.aria-label]="locale.text(['صفّي المشاريع حسب المنصة', 'Filter projects by platform'])">
-      @for (option of filters; track option.id) {
-        <button type="button" [attr.aria-pressed]="filter() === option.id" (click)="filter.set(option.id)">
-          {{ locale.text(option.label) }}
-        </button>
-      }
+    <div class="portfolio-toolbar">
+      <div class="filters" role="group" [attr.aria-label]="locale.text(['تصفية المشاريع حسب المنصة', 'Filter projects by platform'])">
+        @for (option of filters; track option.id) {
+          <button type="button" [attr.aria-pressed]="filter() === option.id" (click)="selectFilter(option.id, grid)">
+            {{ locale.text(option.label) }}
+          </button>
+        }
+      </div>
+      <p class="result-count" role="status">
+        {{ locale.text(['عدد النتائج', 'Results']) }} <b>{{ visibleProjects().length }}</b>
+      </p>
     </div>
-    <div class="portfolio-grid" aria-live="polite">
-      @for (project of visibleProjects(); track project.id) {
-        <article class="project project-card" [id]="project.id" [class.featured]="project.id === 'medcare' && filter() === 'all'">
-          <app-project-art [project]="project" [featured]="project.id === 'medcare' && filter() === 'all'" />
-          <div class="project-detail">
-            <p class="eyebrow">{{ locale.text(platformNames[project.platform]) }} <span aria-hidden="true">/</span> {{ locale.text(project.sector) }}</p>
+
+    <div #grid class="portfolio-grid">
+      @for (project of visibleProjects(); track project.id; let i = $index) {
+        <article class="portfolio-card" [id]="project.id" [class.latest-card]="project.id === latestProject.id" animate.enter="card-enter"
+          [style.--card-delay]="(i % 3) * 65 + 'ms'">
+          <div class="card-art">
+            <app-project-art [project]="project" />
+            @if (project.id === latestProject.id) {
+              <span class="latest-tag">{{ locale.text(['أحدث مشروع', 'Latest project']) }}</span>
+            }
+            <span class="open-icon" aria-hidden="true">+</span>
+          </div>
+          <div class="card-copy">
+            <p class="card-platform">{{ locale.text(platformNames[project.platform]) }}</p>
             <h2><bdi>{{ project.name }}</bdi></h2>
-            <p>{{ locale.text(project.description) }}</p>
-            <ul class="project-features" [attr.aria-label]="locale.text(['خصائص المشروع', 'Project features'])">
-              @for (feature of project.features; track feature) { <li>{{ locale.text(feature) }}</li> }
-            </ul>
+            <p class="card-sector">{{ locale.text(project.sector) }}</p>
+            <div class="card-links" role="group" [attr.aria-label]="locale.text(['روابط المشروع', 'Project links'])">
+              <a class="project-open" [href]="'projects#' + project.id" aria-haspopup="dialog" aria-controls="project-dialog"
+                [attr.aria-label]="locale.text(['تفاصيل', 'Details for']) + ' ' + project.name"
+                (click)="openProjectLink($event, project, details)">{{ locale.text(['التفاصيل', 'Details']) }}</a>
+              @for (link of project.links; track link.url) {
+                <a [href]="link.url" target="_blank" rel="noopener noreferrer">{{ locale.text(link.label) }}</a>
+              }
+            </div>
           </div>
         </article>
       }
     </div>
+
     <div class="portfolio-contact">
-      <a class="button button-wine" routerLink="/" fragment="contact">{{ locale.text(['كلمنا عن مشروعك', 'Tell us about your project']) }}</a>
+      <a class="button button-wine" routerLink="/" fragment="contact">{{ locale.text(['أخبرنا عن مشروعك', 'Tell us about your project']) }}</a>
     </div>
   </div>
 </section>
+
+<dialog #details id="project-dialog" class="project-dialog" aria-labelledby="project-dialog-title"
+  (click)="$event.target === details && details.close()">
+  <div class="dialog-body">
+    <button type="button" class="dialog-close" autofocus (click)="details.close()"
+      [attr.aria-label]="locale.text(['أغلق تفاصيل المشروع', 'Close project details'])">×</button>
+    @if (selectedProject(); as project) {
+      <app-project-art [project]="project" />
+      <div class="dialog-copy">
+        <p class="card-platform">{{ locale.text(platformNames[project.platform]) }} · {{ locale.text(project.sector) }}</p>
+        <h2 id="project-dialog-title"><bdi>{{ project.name }}</bdi></h2>
+        <p>{{ locale.text(project.description) }}</p>
+        <ul class="project-features" [attr.aria-label]="locale.text(['خصائص المشروع', 'Project features'])">
+          @for (feature of project.features; track feature) { <li>{{ locale.text(feature) }}</li> }
+        </ul>
+        @if (project.links; as links) {
+          <div class="project-links">
+            @for (link of links; track link.url) {
+              <a class="button button-wine" [href]="link.url" target="_blank" rel="noopener noreferrer">{{ locale.text(link.label) }}</a>
+            }
+          </div>
+        }
+        @if (project.images.length > 1) {
+          <div class="project-gallery">
+            @for (image of project.images.slice(1); track image.source) {
+              <figure>
+                <img [src]="image.source" alt="" loading="lazy">
+                <figcaption>{{ locale.text(image.caption) }}</figcaption>
+              </figure>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+</dialog>

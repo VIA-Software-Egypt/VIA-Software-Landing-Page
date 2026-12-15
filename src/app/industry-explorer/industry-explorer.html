@@ -2,11 +2,11 @@
   <div class="wrap">
     <div class="section-header">
       <p class="eyebrow">{{ locale.text(['حلول حسب النشاط', 'Solutions by industry']) }}</p>
-      <h2 id="industry-title">{{ locale.text(['بتشتغل في مجال إيه؟', 'What business are you in?']) }}</h2>
-      <p>{{ locale.text(['اختار مجال شغلك وشوف إيه اللي نقدر نبنيه ليك.', 'Choose your industry to see what we could build for you.']) }}</p>
+      <h2 id="industry-title">{{ locale.text(['ما مجال نشاطك؟', 'What business are you in?']) }}</h2>
+      <p>{{ locale.text(['اختر مجال نشاطك للتعرّف على الحلول التي يمكننا تطويرها لك.', 'Choose your industry to see what we could build for you.']) }}</p>
     </div>
 
-    <div class="industry-control" role="group" [attr.aria-label]="locale.text(['اختار مجال شغلك', 'Choose your industry'])">
+    <div class="industry-control" role="group" [attr.aria-label]="locale.text(['اختر مجال نشاطك', 'Choose your industry'])">
       @for (option of industries; track option.id; let i = $index) {
         <button type="button" [attr.aria-pressed]="i === activeIndex()" (click)="activeIndex.set(i)">{{ locale.text(option.label) }}</button>
       }
@@ -45,6 +45,6 @@
       </div>
     </div>
 
-    <a class="button button-wine industry-cta" routerLink="/" fragment="contact">{{ locale.text(['ناقش مشروعك معانا', 'Discuss my project']) }}</a>
+    <a class="button button-wine industry-cta" routerLink="/" fragment="contact">{{ locale.text(['ناقش مشروعك معنا', 'Discuss my project']) }}</a>
   </div>
 </section>

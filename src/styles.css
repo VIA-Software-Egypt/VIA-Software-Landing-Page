@@ -70,11 +70,11 @@ h3 { margin-bottom: .4em; }
 :root[lang="ar"] { --display: Cairo, Arial, sans-serif; --body-font: Cairo, Arial, sans-serif; }
 :root[lang="ar"] :is(h1, h2, h3) { letter-spacing: normal; line-height: 1.27; font-weight: 800; }
 :root[lang="ar"] .eyebrow { letter-spacing: normal; }
-:root[lang="ar"] :is(.art-name, .project-phone strong) { font-family: 'Space Grotesk', Arial, sans-serif; }
+:root[lang="ar"] .art-name { font-family: 'Space Grotesk', Arial, sans-serif; }
 .button-outline { border-color: #b399a6; background: #fdf8fa8c; color: var(--wine); }
 .button-outline:hover { border-color: var(--wine); background: #fff; }
 @media (max-width: 390px) {
   :root { --gutter: 17px; }
   :root[lang="ar"] { --font-hero: clamp(2.35rem, 11vw, 2.65rem); }
 }
-body:has(.drawer[open]) { overflow: hidden; }
+body:has(.drawer[open], .project-dialog[open]) { overflow: hidden; }

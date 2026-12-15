@@ -22,7 +22,7 @@ export class App {
   protected readonly links: readonly NavLink[] = [
     { path: '/', fragment: 'solutions', label: ['الحلول', 'Solutions'] },
     { path: '/projects', label: ['المشاريع', 'Projects'] },
-    { path: '/', fragment: 'approach', label: ['طريقة شغلنا', 'Our approach'] },
+    { path: '/', fragment: 'approach', label: ['آلية عملنا', 'Our approach'] },
   ];
 
   protected openMenu(drawer: HTMLDialogElement): void {

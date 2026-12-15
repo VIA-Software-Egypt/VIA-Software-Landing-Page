@@ -2,16 +2,16 @@
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow">{{ locale.text(['تطوير برمجيات مخصصة', 'Custom software studio']) }}</p>
-      <h1 id="hero-title">{{ locale.text(['شغلك كله.', 'Your business.']) }}<br>{{ locale.text(['على نفس الخط.', 'In sync.']) }}</h1>
-      <p class="hero-description">{{ locale.text(['من واجهة البيع لإدارة التشغيل، بنبني برمجيات تناسب طريقة شغلك.', 'From the storefront to the back office, we build software around the way you work.']) }}</p>
+      <h1 id="hero-title">{{ locale.text(['أعمالك كلّها.', 'Your business.']) }}<br>{{ locale.text(['تعمل بتناغم.', 'In sync.']) }}</h1>
+      <p class="hero-description">{{ locale.text(['من واجهة المتجر إلى إدارة العمليات، نطوّر برمجيات تناسب طريقة عملك.', 'From the storefront to the back office, we build software around the way you work.']) }}</p>
       <div class="hero-actions">
         <a class="button button-wine" routerLink="/" fragment="solutions">{{ locale.text(['اكتشف الحل المناسب', 'Find your solution']) }}</a>
-        <a class="button button-outline" routerLink="/" fragment="work">{{ locale.text(['شوف شغلنا', 'View our work']) }}</a>
+        <a class="button button-outline" routerLink="/" fragment="work">{{ locale.text(['استعرض أعمالنا', 'View our work']) }}</a>
       </div>
     </div>
     <div class="hero-showcase">
       <app-device-stage [activePlatform]="activePlatform()" />
-      <div class="platform-control" dir="ltr" [attr.aria-label]="locale.text(['اختار المنصة', 'Explore VIA across platforms'])" role="group">
+      <div class="platform-control" dir="ltr" [attr.aria-label]="locale.text(['اختر المنصة', 'Explore VIA across platforms'])" role="group">
         @for (platform of platforms; track platform.id) {
           <button type="button" [attr.aria-pressed]="activePlatform() === platform.id" (click)="activePlatform.set(platform.id)">{{ locale.text(platform.label) }}</button>
         }
@@ -27,7 +27,7 @@
   <div class="wrap">
     <div class="section-header">
       <p class="eyebrow">{{ locale.text(['أعمال مختارة', 'Selected work']) }}</p>
-      <h2 id="work-title">{{ locale.text(['مشاريع نفّذناها', 'Software in action.']) }}</h2>
+      <h2 id="work-title">{{ locale.text(['مشاريع أنجزناها', 'Software in action.']) }}</h2>
     </div>
     <article class="featured project">
       <app-project-art [project]="featured" [featured]="true" />
@@ -51,7 +51,7 @@
       }
     </div>
     <div class="directory-cta">
-      <a class="button button-wine" routerLink="/projects">{{ locale.text(['شوف كل المشاريع', 'View all projects']) }}</a>
+      <a class="button button-wine" routerLink="/projects">{{ locale.text(['استعرض جميع المشاريع', 'View all projects']) }}</a>
     </div>
   </div>
 </section>
@@ -60,8 +60,8 @@
   <div class="wrap">
     <div class="section-header">
       <p class="eyebrow">{{ locale.text(['خدماتنا', 'Services']) }}</p>
-      <h2 id="services-title">{{ locale.text(['بنطوّر إيه؟', 'What we build.']) }}</h2>
-      <p>{{ locale.text(['برمجيات لعملائك وفريقك وتفاصيل التشغيل اليومية.', 'The right software for your customers, your team and your day-to-day operations.']) }}</p>
+      <h2 id="services-title">{{ locale.text(['ماذا نطوّر؟', 'What we build.']) }}</h2>
+      <p>{{ locale.text(['برمجيات تخدم عملاءك وفريقك وتسهّل عملياتك اليومية.', 'The right software for your customers, your team and your day-to-day operations.']) }}</p>
     </div>
     <div class="service-list">
       @for (service of services; track service.title) {
@@ -78,7 +78,7 @@
   <div class="wrap">
     <div class="why-grid">
       <div class="section-header">
-        <p class="eyebrow">{{ locale.text(['ليه VIA؟', 'Why VIA']) }}</p>
+        <p class="eyebrow">{{ locale.text(['لماذا VIA؟', 'Why VIA']) }}</p>
         <h2 id="approach-title">{{ locale.text(['برمجيات متقنة.', 'Good software.']) }}<br>{{ locale.text(['وخطوات واضحة.', 'A clear process.']) }}</h2>
       </div>
       <div class="strengths">
@@ -89,7 +89,7 @@
     </div>
     <div class="process">
       <div class="section-header">
-        <h2>{{ locale.text(['من الفكرة لأول مستخدم', 'From idea to first user.']) }}</h2>
+        <h2>{{ locale.text(['من الفكرة إلى أول مستخدم', 'From idea to first user.']) }}</h2>
       </div>
       <ol class="phases">
         @for (phase of phases; track phase.title; let i = $index) {
@@ -104,8 +104,8 @@
 
 <section class="contact section" id="contact" aria-labelledby="contact-title">
   <div class="wrap contact-inner">
-    <h2 id="contact-title">{{ locale.text(['عايز تبني إيه؟', 'What do you want to build?']) }}</h2>
-    <p>{{ locale.text(['احكيلنا عن شغلك وإيه اللي عايز تسهّله أو تطوّره.', 'Tell us about your business and the workflow you want to improve.']) }}</p>
-    <a class="button button-rose" [href]="contactUrl">{{ locale.text(['كلمنا عن مشروعك', 'Tell us about your project']) }}</a>
+    <h2 id="contact-title">{{ locale.text(['ما المشروع الذي تريد تنفيذه؟', 'What do you want to build?']) }}</h2>
+    <p>{{ locale.text(['أخبرنا عن نشاطك وما ترغب في تطويره.', 'Tell us about your business and the workflow you want to improve.']) }}</p>
+    <a class="button button-wine" [href]="contactUrl">{{ locale.text(['أخبرنا عن مشروعك', 'Tell us about your project']) }}</a>
   </div>
 </section>

@@ -5,7 +5,7 @@ import { IndustryExplorer } from './industry-explorer/industry-explorer';
 import { contactUrl, phases, platforms, services, strengths, type Platform } from './landing-content';
 import { Locale } from './locale';
 import { ProjectArt } from './project-art';
-import { projects } from './portfolio-content';
+import { latestProject, projects } from './portfolio-content';
 
 @Component({
   selector: 'app-landing-page',
@@ -18,8 +18,8 @@ export class LandingPage {
   protected readonly activePlatform = signal<Platform>('web');
   protected readonly platforms = platforms;
   protected readonly activeCaption = computed(() => platforms.find((platform) => platform.id === this.activePlatform())!.caption);
-  protected readonly featured = projects[0];
-  protected readonly selectedProjects = projects.slice(1, 4);
+  protected readonly featured = latestProject;
+  protected readonly selectedProjects = projects.filter((project) => ['paxi-go', 'adele', 'quarto'].includes(project.id));
   protected readonly services = services;
   protected readonly strengths = strengths;
   protected readonly phases = phases;

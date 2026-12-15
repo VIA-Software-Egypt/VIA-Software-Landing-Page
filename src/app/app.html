@@ -1,4 +1,4 @@
-<a class="skip-link" href="#main" (click)="skipToMain($event, main)">{{ locale.text(['انتقل للمحتوى', 'Skip to content']) }}</a>
+<a class="skip-link" href="#main" (click)="skipToMain($event, main)">{{ locale.text(['انتقل إلى المحتوى', 'Skip to content']) }}</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -9,12 +9,12 @@
       @for (link of links; track link.label) {
         <a [routerLink]="link.path" [fragment]="link.fragment">{{ locale.text(link.label) }}</a>
       }
-      <a class="nav-contact" routerLink="/" fragment="contact">{{ locale.text(['كلمنا', 'Talk to VIA']) }}</a>
+      <a class="nav-contact" routerLink="/" fragment="contact">{{ locale.text(['تواصل معنا', 'Talk to VIA']) }}</a>
     </nav>
     <div class="header-actions">
       <button class="language-button" type="button" (click)="locale.toggle()"
         [attr.lang]="locale.language() === 'ar' ? 'en' : 'ar'"
-        [attr.aria-label]="locale.text(['Switch to English', 'حوّل للعربية'])">{{ locale.text(['EN', 'عربي']) }}</button>
+        [attr.aria-label]="locale.text(['Switch to English', 'التبديل إلى العربية'])">{{ locale.text(['EN', 'عربي']) }}</button>
       <button class="menu-button" type="button" (click)="openMenu(drawer)" aria-haspopup="dialog"
         aria-controls="mobile-drawer" [attr.aria-expanded]="menuOpen()" [attr.aria-label]="locale.text(['افتح القائمة', 'Open menu'])">
         <span></span><span></span><span></span>
@@ -31,7 +31,7 @@
         <img src="brand/via-logo-3d.png" width="1774" height="887" alt="">
       </a>
       <button class="drawer-close" type="button" autofocus (click)="drawer.close()"
-        [attr.aria-label]="locale.text(['اقفل القائمة', 'Close menu'])">×</button>
+        [attr.aria-label]="locale.text(['أغلق القائمة', 'Close menu'])">×</button>
     </div>
     <nav class="drawer-links" [attr.aria-label]="locale.text(['صفحات الموقع', 'Site pages'])">
       <a routerLink="/" (click)="drawer.close()" [style.--stagger]="0">{{ locale.text(['الرئيسية', 'Home']) }}</a>
@@ -40,7 +40,7 @@
       }
     </nav>
     <div class="drawer-bottom">
-      <a class="button button-rose" routerLink="/" fragment="contact" (click)="drawer.close()">{{ locale.text(['كلمنا عن مشروعك', 'Tell us about your project']) }}</a>
+      <a class="button button-rose" routerLink="/" fragment="contact" (click)="drawer.close()">{{ locale.text(['أخبرنا عن مشروعك', 'Tell us about your project']) }}</a>
       <button class="language-button" type="button" (click)="locale.toggle()"
         [attr.lang]="locale.language() === 'ar' ? 'en' : 'ar'">{{ locale.text(['English', 'العربية']) }}</button>
     </div>
@@ -55,7 +55,7 @@
       <img src="brand/via-logo-3d.png" width="1774" height="887" loading="lazy" alt="">
     </a>
     <nav [attr.aria-label]="locale.text(['روابط VIA', 'VIA links'])">
-      <a routerLink="/projects">{{ locale.text(['كل المشاريع', 'All projects']) }}</a>
+      <a routerLink="/projects">{{ locale.text(['جميع المشاريع', 'All projects']) }}</a>
       <a [href]="contactUrl">Facebook</a>
     </nav>
   </div>

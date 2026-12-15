@@ -12,7 +12,7 @@
             </div>
           }
         </div>
-        <span class="track-map">{{ locale.text(['شوف الخريطة', 'Track on map']) }}</span>
+        <span class="track-map">{{ locale.text(['عرض الخريطة', 'Track on map']) }}</span>
       </div>
     </div>
   </div>
@@ -41,7 +41,7 @@
     <div class="bezel">
       <div class="screen" [dir]="locale.language() === 'ar' ? 'rtl' : 'ltr'">
         <div class="web-toolbar"><i></i><strong>{{ locale.text(['المتجر', 'Storefront']) }}</strong><span>•••</span></div>
-        <strong class="store-heading">{{ locale.text(['متجرك أونلاين', 'Your online store']) }}</strong>
+        <strong class="store-heading">{{ locale.text(['متجرك الإلكتروني', 'Your online store']) }}</strong>
         <div class="store-products">
           @for (product of products; track product.name) {
             <div class="product">
