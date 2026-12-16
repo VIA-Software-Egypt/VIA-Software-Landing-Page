@@ -1,0 +1,162 @@
+:host { display: block; min-width: 0; }
+
+.cover-composition {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  container-type: size;
+  background:
+    radial-gradient(ellipse at 83% 96%, color-mix(in srgb, var(--cover-accent) 53%, transparent), transparent 62%),
+    radial-gradient(ellipse at 20% 0%, color-mix(in srgb, var(--cover-accent) 34%, transparent), transparent 58%),
+    linear-gradient(135deg, var(--project-highlight), var(--project-background) 65%);
+}
+
+.cover-composition::before,
+.cover-composition::after {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  content: '';
+}
+
+.cover-composition::before {
+  inset: 0;
+  background: radial-gradient(circle, #fff 0.6px, transparent 1px) 0 0 / 9px 9px;
+  mask-image: linear-gradient(110deg, #0007, transparent 40% 68%, #0005);
+}
+
+.cover-composition::after {
+  inset: -43% -6%;
+  background: repeating-radial-gradient(
+    ellipse at 82% 83%, transparent 0 13px, #fff4 14px 15px, transparent 16px 23px
+  );
+  mask-image: linear-gradient(145deg, transparent 28%, #0007 68%, #000);
+  rotate: -14deg;
+}
+
+.cover-frame {
+  position: absolute;
+  right: 7%;
+  bottom: 12%;
+  width: 54%;
+  padding: clamp(2px, 1cqi, 5px);
+  border: 1px solid #fff7;
+  border-radius: clamp(5px, 2.8cqi, 13px);
+  background: #e9dce3;
+  box-shadow: 0 8px 21px #120d17a6;
+  rotate: 7deg;
+}
+
+.cover-frame-main {
+  bottom: auto;
+  top: 11%;
+  right: auto;
+  left: 9%;
+  width: 77%;
+  rotate: -6deg;
+}
+
+.cover-crop {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(3px, 1.6cqi, 8px);
+  background: var(--cover-accent);
+}
+
+.cover-crop img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  height: auto;
+}
+
+.project-art[data-project='adele'] .cover-frame-main {
+  left: 13%;
+  top: 7%;
+  width: 54%;
+}
+
+.project-art[data-project='adele'] .cover-frame:not(.cover-frame-main) {
+  bottom: 16%;
+  width: 56%;
+}
+
+[data-layout='phone'],
+[data-layout='website'] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-layout='phone'] {
+  gap: clamp(10px, 6cqi, 30px);
+}
+
+[data-layout='phone'] .cover-frame {
+  position: relative;
+  inset: auto;
+  flex: none;
+  width: min(32cqi, 49cqh, 163px);
+  padding: clamp(2px, 1cqh, 5px);
+  padding-top: clamp(5px, 3.6cqh, 10px);
+  border: 1px solid color-mix(in srgb, var(--cover-accent) 52%, #a5aeb4);
+  border-radius: clamp(7px, 5.6cqh, 17px);
+  background: color-mix(in srgb, var(--project-background) 45%, #101219);
+  box-shadow: 0 10px 24px #0d172687, 0 1px 2px #0009, inset 0 1px 0 #fff3;
+  rotate: 5deg;
+  translate: 0 5%;
+}
+
+[data-layout='phone'] .cover-frame-main {
+  rotate: -6deg;
+  translate: 0 -4%;
+}
+
+[data-layout='phone'] .cover-frame::before {
+  position: absolute;
+  top: clamp(1px, 1cqh, 3px);
+  left: 39%;
+  width: 22%;
+  height: clamp(2px, 1.5cqh, 5px);
+  border-radius: 10px;
+  background: #05090d;
+  content: '';
+}
+
+[data-layout='phone'] .cover-crop {
+  border-radius: clamp(4px, 4cqh, 13px);
+}
+
+[data-layout='website'] .cover-frame {
+  position: relative;
+  inset: auto;
+  width: min(86cqi, 145cqh);
+  padding: clamp(3px, 1.2cqh, 6px);
+  padding-top: clamp(8px, 5.5cqh, 13px);
+  border-color: #d6b88e8c;
+  border-radius: clamp(6px, 4cqh, 11px);
+  background: #1e242a;
+  box-shadow: 0 14px 32px #110f12b3;
+  rotate: none;
+}
+
+[data-layout='website'] .cover-frame::before {
+  position: absolute;
+  top: clamp(3px, 2.2cqh, 5px);
+  left: 8px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ebbea0;
+  box-shadow: 5px 0 #c8af91, 10px 0 #d4cebb;
+  content: '';
+}
+
+[data-layout='website']::after {
+  inset: 0;
+  background:
+    linear-gradient(#fff4 1px, transparent 1px),
+    linear-gradient(90deg, #fff4 1px, transparent 1px);
+  background-size: 19px 19px;
+  rotate: none;
+}

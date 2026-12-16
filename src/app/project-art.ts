@@ -5,10 +5,11 @@ import type { Project } from './portfolio-content';
 @Component({
   selector: 'app-project-art',
   templateUrl: './project-art.html',
-  styles: ':host { display: block; min-width: 0; }',
+  styleUrl: './project-art.css',
 })
 export class ProjectArt {
   readonly project = input.required<Project>();
   readonly featured = input(false);
+  readonly composeCover = input(false);
   protected readonly locale = inject(Locale);
 }

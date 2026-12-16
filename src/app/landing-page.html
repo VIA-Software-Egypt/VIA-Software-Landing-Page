@@ -30,7 +30,7 @@
       <h2 id="work-title">{{ locale.text(['مشاريع أنجزناها', 'Software in action.']) }}</h2>
     </div>
     <article class="featured project">
-      <app-project-art [project]="featured" [featured]="true" />
+      <app-project-art [project]="featured" [featured]="true" [composeCover]="true" />
       <div class="featured-copy">
         <p class="eyebrow">{{ locale.text(featured.sector) }}</p>
         <h3><bdi>{{ featured.name }}</bdi></h3>
@@ -41,7 +41,7 @@
     <div class="project-grid">
       @for (project of selectedProjects; track project.id) {
         <article class="project project-card">
-          <app-project-art [project]="project" />
+          <app-project-art [project]="project" [composeCover]="project.platform === 'mobile'" />
           <div class="project-summary">
             <p class="eyebrow">{{ locale.text(project.sector) }}</p>
             <h3><a routerLink="/projects" [fragment]="project.id"><bdi>{{ project.name }}</bdi></a></h3>

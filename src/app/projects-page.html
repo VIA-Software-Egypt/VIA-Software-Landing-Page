@@ -26,7 +26,7 @@
         <article class="portfolio-card" [id]="project.id" [class.latest-card]="project.id === latestProject.id" animate.enter="card-enter"
           [style.--card-delay]="(i % 3) * 65 + 'ms'">
           <div class="card-art">
-            <app-project-art [project]="project" />
+            <app-project-art [project]="project" [composeCover]="true" />
             @if (project.id === latestProject.id) {
               <span class="latest-tag">{{ locale.text(['أحدث مشروع', 'Latest project']) }}</span>
             }

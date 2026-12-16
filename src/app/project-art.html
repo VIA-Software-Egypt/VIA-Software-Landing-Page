@@ -1,8 +1,24 @@
 @let item = project();
-<div class="project-art" dir="ltr" aria-hidden="true" [class.featured-art]="featured()"
+@let cover = composeCover() ? item.cover : undefined;
+<div class="project-art" dir="ltr" aria-hidden="true" [class.featured-art]="featured()" [attr.data-project]="item.id"
   [style.--project-background]="item.colors[0]" [style.--project-highlight]="item.colors[1]">
-  <span class="art-orbits"></span>
-  <span class="eyebrow art-category" dir="auto">{{ locale.text(item.sector) }}</span>
-  <strong class="art-name">{{ item.name }}</strong>
-  <img class="project-cover" [src]="item.images[0].source" loading="lazy" alt="">
+  @if (cover) {
+    <div class="cover-composition" [attr.data-layout]="cover.layout" [style.--cover-accent]="cover.accent">
+      @for (crop of cover.crops; track $index; let main = $first) {
+        <div class="cover-frame" [class.cover-frame-main]="main">
+          <div class="cover-crop" [style.aspect-ratio]="crop.area[2] / crop.area[3]">
+            <img [src]="item.images[crop.image].source" loading="lazy" alt=""
+              [style.width.%]="100 * crop.sourceWidth / crop.area[2]"
+              [style.left.%]="-100 * crop.area[0] / crop.area[2]"
+              [style.top.%]="-100 * crop.area[1] / crop.area[3]">
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <span class="art-orbits"></span>
+    <span class="eyebrow art-category" dir="auto">{{ locale.text(item.sector) }}</span>
+    <strong class="art-name">{{ item.name }}</strong>
+    <img class="project-cover" [src]="item.images[0].source" loading="lazy" alt="">
+  }
 </div>

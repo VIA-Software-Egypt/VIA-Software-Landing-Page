@@ -11,11 +11,24 @@ interface ProjectImage {
   caption: Text;
 }
 
+interface ProjectCoverCrop {
+  image: number;
+  sourceWidth: number;
+  area: readonly [x: number, y: number, width: number, height: number];
+}
+
+interface ProjectCover {
+  layout: 'window' | 'phone' | 'website';
+  accent: string;
+  crops: readonly [ProjectCoverCrop, ...ProjectCoverCrop[]];
+}
+
 export interface Project {
   id: string; name: string; platform: Platform; sector: Text; description: Text;
   features: readonly Text[];
   links?: readonly ProjectLink[];
   images: readonly [ProjectImage, ...ProjectImage[]];
+  cover?: ProjectCover;
   colors: readonly [background: string, highlight: string];
 }
 
@@ -35,7 +48,14 @@ export const latestProject: Project = {
     { source: 'brand/projects/medcare-lab.png', caption: ['اختيار التحاليل الطبية', 'Lab test selection'] },
     { source: 'brand/projects/medcare-staff.png', caption: ['طلبات الفريق الطبي', 'Medical staff requests'] },
   ],
-  colors: ['#0c2231', '#286369'],
+  cover: {
+    layout: 'phone', accent: '#68e8d9',
+    crops: [
+      { image: 0, sourceWidth: 402, area: [6, 48, 390, 646] },
+      { image: 1, sourceWidth: 402, area: [6, 56, 390, 625] },
+    ],
+  },
+  colors: ['#0a2937', '#128278'],
 };
 
 export const projects: readonly [Project, ...Project[]] = [
@@ -46,12 +66,17 @@ export const projects: readonly [Project, ...Project[]] = [
     features: [['جولة منزلية تفاعلية', 'Interactive home tour'], ['مخطط هندسي ثلاثي الأبعاد', '3D engineering plan'],
       ['صفحات KNX وZigbee', 'KNX and Zigbee pages'], ['طلب استشارة', 'Consultation request']],
     images: [
+      { source: 'brand/martech/website-home.webp', caption: ['الصفحة الرئيسية لموقع MARtech', 'MARtech website homepage'] },
       { source: 'brand/martech/smart-living-room-800.webp', caption: ['غرفة المعيشة الذكية', 'Smart living room'] },
       { source: 'brand/martech/night.webp', caption: ['المشهد المسائي', 'Evening scene'] },
       { source: 'brand/martech/engineering-plan.webp', caption: ['المخطط الهندسي', 'Engineering plan'] },
     ],
+    cover: {
+      layout: 'website', accent: '#d5ad72',
+      crops: [{ image: 0, sourceWidth: 1440, area: [0, 0, 1440, 838] }],
+    },
     links: [{ label: ['زيارة الموقع', 'Visit website'], url: 'https://www.martecheg.com/' }],
-    colors: ['#211a25', '#664653'],
+    colors: ['#191e26', '#6e5739'],
   },
   latestProject,
   {
@@ -64,8 +89,16 @@ export const projects: readonly [Project, ...Project[]] = [
     ],
     images: [
       { source: 'brand/projects/paxi-go.webp', caption: ['واجهة تطبيق Paxi Go', 'Paxi Go app interface'] },
+      { source: 'brand/projects/paxi-go-delivery.webp', caption: ['طلب توصيل طرد', 'Parcel delivery request'] },
     ],
-    colors: ['#25203f', '#634ca6'],
+    cover: {
+      layout: 'phone', accent: '#91ebae',
+      crops: [
+        { image: 0, sourceWidth: 300, area: [47, 294, 204, 328] },
+        { image: 1, sourceWidth: 230, area: [31, 25, 167, 269] },
+      ],
+    },
+    colors: ['#092a20', '#197854'],
   },
   {
     id: 'adele', name: 'Adele', platform: 'web', sector: ['أزياء', 'Fashion'],
@@ -73,7 +106,15 @@ export const projects: readonly [Project, ...Project[]] = [
     features: [['أحدث التشكيلات', 'New collection'], ['تصفّح الدليل', 'Browse catalog'], ['عرض التنسيقات', 'Shop by look']],
     images: [
       { source: 'brand/projects/adele.webp', caption: ['كتالوج Adele على الويب', 'Adele web catalog'] },
+      { source: 'brand/projects/adele-products.webp', caption: ['المنتجات والتشكيلات', 'Products and collections'] },
     ],
+    cover: {
+      layout: 'window', accent: '#d9bca5',
+      crops: [
+        { image: 0, sourceWidth: 1265, area: [625, 127, 621, 570] },
+        { image: 1, sourceWidth: 1265, area: [65, 268, 1100, 360] },
+      ],
+    },
     colors: ['#593747', '#b47d85'],
   },
   {
@@ -83,7 +124,14 @@ export const projects: readonly [Project, ...Project[]] = [
     images: [
       { source: 'brand/projects/quarto.webp', caption: ['واجهة إدارة الجلسات في Quarto', 'Quarto operations interface'] },
     ],
-    colors: ['#201b22', '#66535f'],
+    cover: {
+      layout: 'window', accent: '#899dff',
+      crops: [
+        { image: 0, sourceWidth: 1800, area: [43, 25, 1714, 1120] },
+        { image: 0, sourceWidth: 1800, area: [64, 344, 1660, 332] },
+      ],
+    },
+    colors: ['#1b2038', '#52547c'],
   },
   {
     id: 'nagah', name: 'Nagah', platform: 'mobile', sector: ['مجتمع وخرائط', 'Community'],
@@ -91,8 +139,16 @@ export const projects: readonly [Project, ...Project[]] = [
     features: [['بلاغات الطرق', 'Incident reporting'], ['خرائط', 'Maps'], ['بيانات المجتمع', 'Community insights']],
     images: [
       { source: 'brand/projects/nagah.webp', caption: ['واجهة البلاغات والخرائط في Nagah', 'Nagah incident reporting interface'] },
+      { source: 'brand/projects/nagah-reports.webp', caption: ['متابعة البلاغات ومراجعتها', 'Report history and review'] },
     ],
-    colors: ['#1e344e', '#476b95'],
+    cover: {
+      layout: 'phone', accent: '#ff9a5f',
+      crops: [
+        { image: 0, sourceWidth: 1536, area: [605, 183, 342, 551] },
+        { image: 1, sourceWidth: 1536, area: [132, 173, 321, 517] },
+      ],
+    },
+    colors: ['#172d42', '#4b668a'],
   },
   {
     id: 'ulm-care', name: 'ULM Care', platform: 'mobile', sector: ['رعاية صحية', 'Healthcare'],
@@ -104,8 +160,17 @@ export const projects: readonly [Project, ...Project[]] = [
     ],
     images: [
       { source: 'brand/projects/ulm-care.webp', caption: ['واجهة تطبيق ULM Care', 'ULM Care app interface'] },
+      { source: 'brand/projects/ulm-care-labs.webp', caption: ['التحاليل الطبية', 'Lab services'] },
+      { source: 'brand/projects/ulm-care-home-care.webp', caption: ['حجز مرافق صحي', 'Book a medical companion'] },
     ],
-    colors: ['#1b3c37', '#4d8e78'],
+    cover: {
+      layout: 'phone', accent: '#79d9ff',
+      crops: [
+        { image: 1, sourceWidth: 230, area: [42, 130, 151, 243] },
+        { image: 2, sourceWidth: 230, area: [39, 46, 154, 247] },
+      ],
+    },
+    colors: ['#0c304f', '#147ab5'],
   },
   {
     id: 'skinalyze', name: 'Skinalyze', platform: 'mobile', sector: ['تكامل الذكاء الاصطناعي', 'AI integration'],
@@ -114,7 +179,14 @@ export const projects: readonly [Project, ...Project[]] = [
     images: [
       { source: 'brand/projects/skinalyze.webp', caption: ['واجهة تطبيق Skinalyze', 'Skinalyze app interface'] },
     ],
-    colors: ['#492a54', '#8c6094'],
+    cover: {
+      layout: 'phone', accent: '#cedda0',
+      crops: [
+        { image: 0, sourceWidth: 1536, area: [1061, 222, 332, 535] },
+        { image: 0, sourceWidth: 1536, area: [596, 222, 332, 535] },
+      ],
+    },
+    colors: ['#283b30', '#739166'],
   },
   {
     id: 'ava', name: 'Ava', platform: 'mobile', sector: ['إتاحة رقمية', 'Accessibility'],
@@ -123,7 +195,14 @@ export const projects: readonly [Project, ...Project[]] = [
     images: [
       { source: 'brand/projects/ava.webp', caption: ['واجهة تطبيق Ava', 'Ava app interface'] },
     ],
-    colors: ['#33284d', '#6669a9'],
+    cover: {
+      layout: 'phone', accent: '#9dcfff',
+      crops: [
+        { image: 0, sourceWidth: 1536, area: [597, 202, 345, 556] },
+        { image: 0, sourceWidth: 1536, area: [1027, 202, 345, 556] },
+      ],
+    },
+    colors: ['#132c53', '#386ccc'],
   },
   {
     id: 'alopr', name: 'Alopr', platform: 'mobile', sector: ['رعاية صحية', 'Healthcare'],
@@ -132,7 +211,14 @@ export const projects: readonly [Project, ...Project[]] = [
     images: [
       { source: 'brand/projects/alopr.webp', caption: ['واجهة تطبيق Alopr', 'Alopr app interface'] },
     ],
-    colors: ['#313044', '#477b86'],
+    cover: {
+      layout: 'phone', accent: '#a7d9fb',
+      crops: [
+        { image: 0, sourceWidth: 1445, area: [955, 167, 360, 580] },
+        { image: 0, sourceWidth: 1445, area: [125, 166, 360, 580] },
+      ],
+    },
+    colors: ['#243749', '#607e9a'],
   },
 ];
 
