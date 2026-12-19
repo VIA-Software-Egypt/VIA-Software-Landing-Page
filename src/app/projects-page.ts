@@ -1,18 +1,20 @@
-import { Component, computed, effect, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { afterNextRender, Component, computed, effect, ElementRef, inject, Injector, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import type { Platform } from './landing-content';
 import { Locale, type Text } from './locale';
 import { ProjectArt } from './project-art';
 import { latestProject, platformNames, projects, type Project } from './portfolio-content';
+import { Motion } from './motion';
+import { SwipeDismiss } from './swipe-dismiss';
 
 type Filter = 'all' | Platform;
 
 @Component({
   selector: 'app-projects-page',
-  imports: [ProjectArt, RouterLink],
+  imports: [ProjectArt, RouterLink, Motion, SwipeDismiss],
   templateUrl: './projects-page.html',
-  styleUrls: ['./projects-page.css', './portfolio-intro.css', './portfolio-cards.css', './portfolio-dialog.css'],
+  styleUrls: ['./projects-page.css', './portfolio-intro.css', './portfolio-visual.css', './portfolio-cards.css', './portfolio-dialog.css'],
 })
 export class ProjectsPage {
   protected readonly locale = inject(Locale);
@@ -33,7 +35,8 @@ export class ProjectsPage {
   private readonly projectFragment = toSignal(inject(ActivatedRoute).fragment);
   private readonly details = viewChild<ElementRef<HTMLDialogElement>>('details');
   private readonly dialogContent = viewChild<ElementRef<HTMLElement>>('dialogContent');
-  private filterAnimation?: Animation;
+  private readonly injector = inject(Injector);
+  private cardAnimations: Animation[] = [];
 
   constructor() {
     effect(() => {
@@ -49,15 +52,46 @@ export class ProjectsPage {
   protected selectFilter(filter: Filter, grid: HTMLElement): void {
     if (filter === this.filter()) return;
 
+    const view = grid.ownerDocument.defaultView;
+    this.cardAnimations.forEach((animation) => animation.cancel());
+    this.cardAnimations = [];
+
+    if (!view || view.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      this.filter.set(filter);
+      return;
+    }
+
+    const previous = new Map<string, DOMRect>();
+    for (const card of grid.querySelectorAll<HTMLElement>('.portfolio-card')) {
+      const rect = card.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < view.innerHeight) previous.set(card.id, rect);
+    }
     this.filter.set(filter);
-    this.filterAnimation?.cancel();
 
-    if (grid.ownerDocument.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    afterNextRender({
+      earlyRead: () => {
+        if (this.filter() !== filter) return [];
+        return Array.from(grid.querySelectorAll<HTMLElement>('.portfolio-card')).map((card) => ({
+          card,
+          before: previous.get(card.id),
+          after: card.getBoundingClientRect(),
+        }));
+      },
+      write: (moves) => {
+        for (const { card, before, after } of moves) {
+          if (!before || after.bottom <= 0 || after.top >= view.innerHeight) continue;
 
-    this.filterAnimation = grid.animate(
-      [{ opacity: .55, translate: '0 8px' }, { opacity: 1, translate: '0 0' }],
-      { duration: 280, easing: 'cubic-bezier(.22, 1, .36, 1)' },
-    );
+          const x = before.x - after.x;
+          const y = before.y - after.y;
+          if (Math.abs(x) < 1 && Math.abs(y) < 1) continue;
+
+          this.cardAnimations.push(card.animate(
+            [{ translate: `${x}px ${y}px` }, { translate: '0 0' }],
+            { duration: 280, easing: 'cubic-bezier(.22, 1, .36, 1)' },
+          ));
+        }
+      },
+    }, { injector: this.injector });
   }
 
   protected openProjectLink(event: MouseEvent, project: Project, dialog: HTMLDialogElement): void {

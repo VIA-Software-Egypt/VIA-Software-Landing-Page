@@ -4,10 +4,11 @@ import { Locale } from '../locale';
 import { industries } from '../landing-content';
 import { ProjectArt } from '../project-art';
 import { latestProject } from '../portfolio-content';
+import { Motion } from '../motion';
 
 @Component({
   selector: 'app-industry-explorer',
-  imports: [RouterLink, ProjectArt],
+  imports: [RouterLink, ProjectArt, Motion],
   templateUrl: './industry-explorer.html',
   styleUrls: ['./industry-explorer.css', './industry-previews.css', './industry-workspaces.css'],
 })

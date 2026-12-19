@@ -22,7 +22,7 @@
 .art-category { display: var(--project-art-labels, block); position: absolute; top: 20px; left: 20px; color: #fff5f9; font-size: .65rem; }
 .art-name { display: var(--project-art-labels, block); position: absolute; bottom: 13%; left: 20px; max-width: 45%; font: 700 clamp(1.6rem, 4vw, 2.55rem) / 1 var(--display); letter-spacing: -.055em; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
-.project-card { position: relative; transition: transform .25s, box-shadow .25s; }
+.project-card { position: relative; transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
 .project-card:focus-within { outline: 2px solid var(--wine); outline-offset: 2px; }
 .project-card .art-name { font-size: clamp(1.4rem, 2vw, 1.85rem); }
 .project-card .project-art { min-height: clamp(190px, 20vw, 274px); }

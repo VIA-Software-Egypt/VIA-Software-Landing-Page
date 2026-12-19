@@ -5,7 +5,7 @@ import { Locale } from '../locale';
 @Component({
   selector: 'app-device-stage',
   templateUrl: './device-stage.html',
-  styleUrl: './device-stage.css',
+  styleUrls: ['./device-stage.css', './device-screens.css'],
 })
 export class DeviceStage {
   readonly activePlatform = input.required<Platform>();

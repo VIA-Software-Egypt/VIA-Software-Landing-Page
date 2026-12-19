@@ -1,4 +1,4 @@
-<section class="portfolio-intro" aria-labelledby="portfolio-title">
+<section class="portfolio-intro" appMotion="ambient" aria-labelledby="portfolio-title">
   <div class="wrap intro-inner">
     <div class="intro-copy">
       <a class="back-link" routerLink="/" fragment="work">{{ locale.text(['الأعمال المختارة', 'Selected work']) }}</a>
@@ -16,8 +16,13 @@
 </section>
 
 <section class="section portfolio-body" aria-labelledby="portfolio-title">
+  <span class="portfolio-body-orbits" appMotion="ambient" aria-hidden="true"></span>
+  <span class="portfolio-ribbon ribbon-top" appMotion="ambient" aria-hidden="true"></span>
+  <span class="portfolio-ribbon ribbon-bottom" appMotion="ambient" aria-hidden="true"></span>
+  <span class="portfolio-shape shape-diamond" appMotion="ambient" aria-hidden="true"></span>
+  <span class="portfolio-shape shape-ring" appMotion="ambient" aria-hidden="true"></span>
   <div class="wrap">
-    <div class="portfolio-toolbar">
+    <div class="portfolio-toolbar" appMotion="reveal">
       <div class="filters" role="group" [attr.aria-label]="locale.text(['تصفية المشاريع حسب المنصة', 'Filter projects by platform'])">
         @for (option of filters; track option.id) {
           <button type="button" [attr.aria-pressed]="filter() === option.id" (click)="selectFilter(option.id, grid)">
@@ -32,10 +37,10 @@
 
     <div #grid class="portfolio-grid">
       @for (project of visibleProjects(); track project.id; let i = $index) {
-        <article class="portfolio-card" [id]="project.id" [class.latest-card]="project.id === latestProject.id" animate.enter="card-enter"
-          [style.--card-delay]="(i % 3) * 75 + 'ms'">
+        <article class="portfolio-card" appMotion="reveal" [id]="project.id" [class.latest-card]="project.id === latestProject.id"
+          [style.--motion-delay]="(i % 2) * 60 + 'ms'">
           <div class="card-art">
-            <app-project-art [project]="project" [composeCover]="true" />
+            <app-project-art [project]="project" [composeCover]="true" [eager]="i < 2" />
             @if (project.id === latestProject.id) {
               <span class="latest-tag">{{ locale.text(['أحدث مشروع', 'Latest project']) }}</span>
             }
@@ -58,28 +63,31 @@
       }
     </div>
 
-    <div class="portfolio-contact">
+    <div class="portfolio-contact" appMotion="reveal">
       <a class="button button-wine" routerLink="/" fragment="contact">{{ locale.text(['أخبرنا عن مشروعك', 'Tell us about your project']) }}</a>
     </div>
   </div>
 </section>
 
-<dialog #details id="project-dialog" class="project-dialog" aria-labelledby="project-dialog-title"
+<dialog #details id="project-dialog" class="project-dialog" appSwipeDismiss aria-labelledby="project-dialog-title"
   (click)="$event.target === details && details.close()">
   <div class="dialog-body">
-    <div class="dialog-heading">
-      <div>
-        @if (selectedProject(); as project) {
-          <p class="card-platform">{{ locale.text(platformNames[project.platform]) }} · {{ locale.text(project.sector) }}</p>
-          <h2 id="project-dialog-title"><bdi>{{ project.name }}</bdi></h2>
-        }
+    <div class="dialog-drag-surface">
+      <div class="dialog-handle" aria-hidden="true"><span></span></div>
+      <div class="dialog-heading">
+        <div>
+          @if (selectedProject(); as project) {
+            <p class="card-platform">{{ locale.text(platformNames[project.platform]) }} · {{ locale.text(project.sector) }}</p>
+            <h2 id="project-dialog-title"><bdi>{{ project.name }}</bdi></h2>
+          }
+        </div>
+        <button type="button" class="dialog-close" autofocus (click)="details.close()"
+          [attr.aria-label]="locale.text(['أغلق تفاصيل المشروع', 'Close project details'])"></button>
       </div>
-      <button type="button" class="dialog-close" autofocus (click)="details.close()"
-        [attr.aria-label]="locale.text(['أغلق تفاصيل المشروع', 'Close project details'])"></button>
     </div>
     <div #dialogContent class="dialog-content">
       @if (selectedProject(); as project) {
-        <app-project-art [project]="project" [composeCover]="true" />
+        <app-project-art [project]="project" [composeCover]="true" [eager]="true" />
         <div class="dialog-copy">
           <p>{{ locale.text(project.description) }}</p>
           <ul class="project-features" [attr.aria-label]="locale.text(['خصائص المشروع', 'Project features'])">
@@ -96,7 +104,7 @@
             <div class="project-gallery">
               @for (image of project.images.slice(1); track image.source) {
                 <figure>
-                  <img [src]="image.source" alt="" loading="lazy">
+                  <img [src]="image.source" [attr.width]="image.width" [attr.height]="image.height" alt="" loading="lazy" decoding="async">
                   <figcaption>{{ locale.text(image.caption) }}</figcaption>
                 </figure>
               }

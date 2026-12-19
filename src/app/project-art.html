@@ -3,14 +3,19 @@
 <div class="project-art" dir="ltr" aria-hidden="true" [attr.data-project]="item.id"
   [style.--project-background]="item.colors[0]" [style.--project-highlight]="item.colors[1]">
   @if (cover) {
-    <div class="cover-composition" [attr.data-layout]="cover.layout" [style.--cover-accent]="cover.accent">
+    <div class="cover-composition" [attr.data-layout]="cover.layout" [attr.data-frames]="cover.crops.length" [style.--cover-accent]="cover.accent">
       @for (crop of cover.crops; track $index; let main = $first) {
+        @let asset = item.images[crop.image];
         <div class="cover-frame" [class.cover-frame-main]="main">
-          <div class="cover-crop" [style.aspect-ratio]="crop.area[2] / crop.area[3]">
-            <img [src]="item.images[crop.image].source" loading="lazy" alt=""
-              [style.width.%]="100 * crop.sourceWidth / crop.area[2]"
-              [style.left.%]="-100 * crop.area[0] / crop.area[2]"
-              [style.top.%]="-100 * crop.area[1] / crop.area[3]">
+          <div class="cover-crop" [style.padding-top.%]="100 * crop.area[3] / crop.area[2]">
+            @if (eager() || shouldLoad()) {
+              <img [src]="asset.source" [attr.width]="asset.width" [attr.height]="asset.height" loading="eager" decoding="async" alt=""
+                [attr.fetchpriority]="eager() && main ? 'high' : 'auto'"
+                [style.width.%]="100 * asset.width / crop.area[2]"
+                [style.height.%]="100 * asset.height / crop.area[3]"
+                [style.left.%]="-100 * crop.area[0] / crop.area[2]"
+                [style.top.%]="-100 * crop.area[1] / crop.area[3]">
+            }
           </div>
         </div>
       }
@@ -19,6 +24,9 @@
     <span class="art-orbits"></span>
     <span class="eyebrow art-category" dir="auto">{{ locale.text(item.sector) }}</span>
     <strong class="art-name">{{ item.name }}</strong>
-    <img class="project-cover" [src]="item.images[0].source" loading="lazy" alt="">
+    @if (eager() || shouldLoad()) {
+      <img class="project-cover" [src]="item.images[0].source" [attr.width]="item.images[0].width" [attr.height]="item.images[0].height"
+        loading="eager" decoding="async" [attr.fetchpriority]="eager() ? 'high' : 'auto'" alt="">
+    }
   }
 </div>

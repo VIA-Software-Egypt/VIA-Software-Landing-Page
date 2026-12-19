@@ -1,0 +1,66 @@
+.bezel {
+  display: grid;
+  padding: .42cqi;
+  overflow: hidden;
+  border-radius: 2.65cqi;
+  background: #464047;
+  box-shadow: inset 0 0 0 1px #a7a0a5;
+}
+
+.screen {
+  overflow: hidden;
+  border-radius: 2.15cqi;
+  background: #f5f2f3;
+  color: #201822;
+  line-height: 1.15;
+}
+
+.phone .screen { background: linear-gradient(140deg, #64233f, #351122); color: #fff2f6; }
+.tracking-heading { padding: 1.4cqi 1.3cqi .8cqi; font-size: 1.95cqi; font-weight: 800; }
+
+.tracking-steps {
+  position: relative;
+  display: grid;
+  gap: 2.6cqi;
+  margin: 2.1cqi 1.4cqi 0;
+}
+
+.tracking-steps::before { content: ''; position: absolute; left: .62cqi; top: .6cqi; bottom: 1.5cqi; width: 1px; background: #b57592; }
+.tracking-step { display: flex; gap: .9cqi; position: relative; min-width: 0; }
+.tracking-step i { flex: 0 0 1.4cqi; height: 1.4cqi; border: 1px solid #e6b1c3; background: #733451; border-radius: 100%; }
+.tracking-step.arrived i { background: #f4c7d5; }
+.tracking-step strong, .tracking-step small { display: block; }
+.tracking-step strong { font-size: 1.38cqi; white-space: nowrap; }
+.tracking-step small { margin-top: .32cqi; color: #e8bccc; font-size: 1.03cqi; }
+.track-map { display: block; padding: .9cqi 0; margin: 2.7cqi 1.35cqi 0; text-align: center; background: #9b5570; color: #fffbfc; border-radius: .6cqi; font-size: 1.42cqi; font-weight: 800; }
+
+.desktop-heading { display: block; padding: 1.85cqi 1.65cqi 1.2cqi; font-size: 2.25cqi; }
+.desktop-grid { display: grid; grid-template-columns: 30% 1fr; min-height: 21cqi; }
+.desktop-nav { background: #ece5e8; padding: .8cqi .55cqi; color: #5b414f; }
+.desktop-nav > * { display: block; border-radius: .42cqi; padding: .8cqi .58cqi; margin-bottom: 1.1cqi; font-size: 1.25cqi; }
+.desktop-nav strong { background: #864862; color: #fff; }
+.chart { margin: .5cqi 1.25cqi; padding: 1.3cqi; border-radius: .85cqi; background: #fffcfc; font-size: 1.75cqi; }
+.chart-columns { display: flex; height: 10.6cqi; align-items: flex-end; justify-content: space-around; gap: .65cqi; margin-top: 1.3cqi; border-bottom: 1px solid #ded7dc; }
+.chart-columns i { background: linear-gradient(#af6f8a, #5f1c38); width: 1.8cqi; border-radius: .35cqi .35cqi 0 0; }
+
+.web-toolbar { display: flex; align-items: center; gap: 1.15cqi; padding: 1.55cqi 1.8cqi; font-size: 2.1cqi; background: #fffcfc; }
+.web-toolbar i { width: 1.55cqi; height: 1.18cqi; border: 1px solid #570d2a; border-top-width: 2px; border-radius: .23cqi; }
+.web-toolbar span { margin-inline-start: auto; color: #6b5361; font-size: 1.43cqi; letter-spacing: .25cqi; }
+.store-heading { display: block; margin: 2.0cqi 2.0cqi 1.7cqi; font-family: var(--display); font-size: 3.55cqi; letter-spacing: -.04em; }
+.store-products { display: grid; grid-template-columns: 1fr 1fr; gap: 1.65cqi; padding: 0 2cqi; }
+.product { position: relative; padding: .5cqi 1.25cqi 1.2cqi; background: #ebe5e8; border-radius: 1.18cqi; }
+.product img { display: block; width: 10.25cqi; height: auto; margin: 0 auto .8cqi; }
+.product strong, .product small { display: block; }
+.product strong { font-size: 1.72cqi; }
+.product small { margin-top: .65cqi; color: #652744; font-size: 1.18cqi; font-weight: 700; }
+.product b { position: absolute; bottom: .9cqi; right: 1.1cqi; font-size: 1.2cqi; line-height: 1.75cqi; width: 1.8cqi; text-align: center; border-radius: .45cqi; color: #fff; background: #742745; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-platform='desktop'] .chart-columns i { transform-origin: bottom; animation: chart-grow .45s .1s cubic-bezier(.22, 1, .36, 1) backwards; }
+  .stage[data-platform='desktop'] .chart-columns i:nth-child(2n) { animation-delay: .16s; }
+  .stage[data-platform='mobile'] .tracking-step.arrived i { animation: tracking-pulse .5s .12s ease-out; }
+  .stage[data-platform='web'] .product { animation: product-settle .4s .08s cubic-bezier(.22, 1, .36, 1) backwards; }
+}
+@keyframes chart-grow { from { scale: 1 .3; } to { scale: 1 1; } }
+@keyframes tracking-pulse { 50% { scale: 1.35; } }
+@keyframes product-settle { from { translate: 0 3px; } to { translate: 0 0; } }

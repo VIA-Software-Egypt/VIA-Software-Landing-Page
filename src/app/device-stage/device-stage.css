@@ -1,9 +1,9 @@
 :host { display: block; }
 
 .stage {
-  --phone-x: 5.07%; --phone-y: 38.87%; --phone-scale: .90; --phone-rotate: -5deg;
-  --desktop-x: 57.81%; --desktop-y: 22.64%; --desktop-scale: .92; --desktop-rotate: 7deg;
-  --web-x: 23.84%; --web-y: 32.83%; --web-scale: 1; --web-rotate: 3deg;
+  --phone-x: 5.07cqi; --phone-y: 38.87cqi; --phone-scale: .90; --phone-rotate: -5deg;
+  --desktop-x: 57.81cqi; --desktop-y: 22.64cqi; --desktop-scale: .92; --desktop-rotate: 7deg;
+  --web-x: 23.84cqi; --web-y: 32.83cqi; --web-scale: 1; --web-rotate: 3deg;
   position: relative;
   width: 100%;
   aspect-ratio: 730 / 530;
@@ -13,15 +13,15 @@
 }
 
 .stage[data-platform='mobile'] {
-  --phone-x: 16.98%; --phone-y: 20.57%; --phone-scale: 1.22; --phone-rotate: -3deg;
-  --desktop-x: 60.14%; --desktop-y: 29.25%; --desktop-scale: .8;
-  --web-x: 29.04%; --web-y: 42.26%; --web-scale: .88; --web-rotate: 5deg;
+  --phone-x: 16.98cqi; --phone-y: 20.57cqi; --phone-scale: 1.22; --phone-rotate: -3deg;
+  --desktop-x: 60.14cqi; --desktop-y: 29.25cqi; --desktop-scale: .8;
+  --web-x: 29.04cqi; --web-y: 42.26cqi; --web-scale: .88; --web-rotate: 5deg;
 }
 
 .stage[data-platform='desktop'] {
-  --phone-x: 5.21%; --phone-y: 43.58%; --phone-scale: .78;
-  --desktop-x: 53.84%; --desktop-y: 19.05%; --desktop-scale: 1.1; --desktop-rotate: 4deg;
-  --web-x: 22.33%; --web-y: 41.51%; --web-scale: .86; --web-rotate: -1deg;
+  --phone-x: 5.21cqi; --phone-y: 43.58cqi; --phone-scale: .78;
+  --desktop-x: 53.84cqi; --desktop-y: 19.05cqi; --desktop-scale: 1.1; --desktop-rotate: 4deg;
+  --web-x: 22.33cqi; --web-y: 41.51cqi; --web-scale: .86; --web-rotate: -1deg;
 }
 
 .stage::before {
@@ -41,6 +41,7 @@
 
 .device {
   position: absolute;
+  top: 0; left: 0;
   display: grid;
   padding: .74cqi;
   transform-origin: top left;
@@ -48,88 +49,32 @@
   border-radius: 3.32cqi;
   background: linear-gradient(110deg, #f8f8f8 0%, #a9a6ac 22%, #f5f2f5 46%, #837e87 74%, #d7d1d5);
   box-shadow: .8cqi 1.6cqi 3.1cqi #492f3b53;
-  transition: transform .55s cubic-bezier(.22, .7, .22, 1), inset .55s cubic-bezier(.22, .7, .22, 1);
+  transition: transform .55s cubic-bezier(.22, .7, .22, 1), translate .55s cubic-bezier(.22, .7, .22, 1);
   z-index: 1;
 }
 
+/* Convert vertical positions from the 730 × 530 stage height to its inline-size unit. */
 .phone {
   width: 20.68%;
   aspect-ratio: 151 / 288;
-  left: var(--phone-x); top: var(--phone-y);
+  translate: var(--phone-x) calc(var(--phone-y) * 530 / 730);
   transform: rotate(var(--phone-rotate)) rotateY(-13deg) skewY(2deg) scale(var(--phone-scale));
 }
 
 .desktop {
   width: 38.63%;
   aspect-ratio: 282 / 225;
-  left: var(--desktop-x); top: var(--desktop-y);
+  translate: var(--desktop-x) calc(var(--desktop-y) * 530 / 730);
   transform: rotate(var(--desktop-rotate)) rotateY(-13deg) skewX(-3deg) scale(var(--desktop-scale));
 }
 
 .web {
   width: 49.86%;
   aspect-ratio: 364 / 293;
-  left: var(--web-x); top: var(--web-y);
+  translate: var(--web-x) calc(var(--web-y) * 530 / 730);
   transform: rotate(var(--web-rotate)) rotateY(-9deg) skewX(1deg) scale(var(--web-scale));
 }
 
 [data-platform='web'] .web, [data-platform='mobile'] .phone, [data-platform='desktop'] .desktop { z-index: 3; }
-
-.bezel {
-  display: grid;
-  padding: .42cqi;
-  overflow: hidden;
-  border-radius: 2.65cqi;
-  background: #464047;
-  box-shadow: inset 0 0 0 1px #a7a0a5;
-}
-
-.screen {
-  overflow: hidden;
-  border-radius: 2.15cqi;
-  background: #f5f2f3;
-  color: #201822;
-  line-height: 1.15;
-}
-
-.phone .screen { background: linear-gradient(140deg, #64233f, #351122); color: #fff2f6; }
-.tracking-heading { padding: 1.4cqi 1.3cqi .8cqi; font-size: 1.95cqi; font-weight: 800; }
-
-.tracking-steps {
-  position: relative;
-  display: grid;
-  gap: 2.6cqi;
-  margin: 2.1cqi 1.4cqi 0;
-}
-
-.tracking-steps::before { content: ''; position: absolute; left: .62cqi; top: .6cqi; bottom: 1.5cqi; width: 1px; background: #b57592; }
-.tracking-step { display: flex; gap: .9cqi; position: relative; min-width: 0; }
-.tracking-step i { flex: 0 0 1.4cqi; height: 1.4cqi; border: 1px solid #e6b1c3; background: #733451; border-radius: 100%; }
-.tracking-step.arrived i { background: #f4c7d5; }
-.tracking-step strong, .tracking-step small { display: block; }
-.tracking-step strong { font-size: 1.38cqi; white-space: nowrap; }
-.tracking-step small { margin-top: .32cqi; color: #e8bccc; font-size: 1.03cqi; }
-.track-map { display: block; padding: .9cqi 0; margin: 2.7cqi 1.35cqi 0; text-align: center; background: #9b5570; color: #fffbfc; border-radius: .6cqi; font-size: 1.42cqi; font-weight: 800; }
-
-.desktop-heading { display: block; padding: 1.85cqi 1.65cqi 1.2cqi; font-size: 2.25cqi; }
-.desktop-grid { display: grid; grid-template-columns: 30% 1fr; min-height: 21cqi; }
-.desktop-nav { background: #ece5e8; padding: .8cqi .55cqi; color: #5b414f; }
-.desktop-nav > * { display: block; border-radius: .42cqi; padding: .8cqi .58cqi; margin-bottom: 1.1cqi; font-size: 1.25cqi; }
-.desktop-nav strong { background: #864862; color: #fff; }
-.chart { margin: .5cqi 1.25cqi; padding: 1.3cqi; border-radius: .85cqi; background: #fffcfc; font-size: 1.75cqi; }
-.chart-columns { display: flex; height: 10.6cqi; align-items: flex-end; justify-content: space-around; gap: .65cqi; margin-top: 1.3cqi; border-bottom: 1px solid #ded7dc; }
-.chart-columns i { background: linear-gradient(#af6f8a, #5f1c38); width: 1.8cqi; border-radius: .35cqi .35cqi 0 0; }
-
-.web-toolbar { display: flex; align-items: center; gap: 1.15cqi; padding: 1.55cqi 1.8cqi; font-size: 2.1cqi; background: #fffcfc; }
-.web-toolbar i { width: 1.55cqi; height: 1.18cqi; border: 1px solid #570d2a; border-top-width: 2px; border-radius: .23cqi; }
-.web-toolbar span { margin-inline-start: auto; color: #6b5361; font-size: 1.43cqi; letter-spacing: .25cqi; }
-.store-heading { display: block; margin: 2.0cqi 2.0cqi 1.7cqi; font-family: var(--display); font-size: 3.55cqi; letter-spacing: -.04em; }
-.store-products { display: grid; grid-template-columns: 1fr 1fr; gap: 1.65cqi; padding: 0 2cqi; }
-.product { position: relative; padding: .5cqi 1.25cqi 1.2cqi; background: #ebe5e8; border-radius: 1.18cqi; }
-.product img { display: block; width: 10.25cqi; height: auto; margin: 0 auto .8cqi; }
-.product strong, .product small { display: block; }
-.product strong { font-size: 1.72cqi; }
-.product small { margin-top: .65cqi; color: #652744; font-size: 1.18cqi; font-weight: 700; }
-.product b { position: absolute; bottom: .9cqi; right: 1.1cqi; font-size: 1.65cqi; line-height: 2.5cqi; width: 2.6cqi; text-align: center; border-radius: .45cqi; color: #fff; background: #742745; }
 
 @media (prefers-reduced-motion: reduce) { .device { transition: none; } }

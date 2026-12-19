@@ -43,7 +43,7 @@ h3 { margin-bottom: .4em; }
 .section-header { margin-bottom: clamp(26px, 4vw, 48px); }
 .section-header > p:not(.eyebrow) { max-width: 660px; margin-bottom: 0; font-size: clamp(.95rem, 2vw, 1.15rem); color: var(--body); }
 .eyebrow { display: block; font: 800 .8rem / 1.4 var(--body-font); letter-spacing: .025em; color: var(--wine); margin: 0 0 1.05rem; }
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 16px; border: 1px solid transparent; border-radius: 7px; text-decoration: none; font-size: .9rem; font-weight: 800; line-height: 1.2; transition: background .2s, color .2s, border-color .2s; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 16px; border: 1px solid transparent; border-radius: 7px; text-decoration: none; font-size: .9rem; font-weight: 800; line-height: 1.2; transition: background .2s, color .2s, border-color .2s, transform .2s cubic-bezier(.22, 1, .36, 1); }
 .button-wine { background: var(--wine); color: var(--white); }
 .button-wine:hover { background: #731e44; }
 .button-rose { color: var(--ink); background: var(--pink); }
@@ -78,3 +78,24 @@ h3 { margin-bottom: .4em; }
   :root[lang="ar"] { --font-hero: clamp(2.35rem, 11vw, 2.65rem); }
 }
 body:has(.drawer[open], .project-dialog[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-waiting:not(:focus-within, :target) { opacity: 0; translate: 0 18px; }
+  .motion-enter { animation: reveal-in .52s var(--motion-delay, 0ms) cubic-bezier(.22, 1, .36, 1) backwards; }
+  .motion-arrive { animation: arrive-in .38s cubic-bezier(.22, 1, .36, 1); }
+  :is(.motion-enter, .motion-arrive):is(:focus-within, :target) { animation: none; }
+  :is(.portfolio-card, .project-card, .contact-channel).motion-enter { --motion-scale: .985; }
+  @media (hover: hover) { .button:hover { transform: translateY(-2px); } }
+  .button:active { transform: scale(.98); }
+  @media (max-width: 600px) {
+    .motion-waiting:not(:focus-within, :target) { translate: 0 12px; }
+    .motion-enter { --motion-distance: 12px; animation-duration: .42s; }
+  }
+  :is(.portfolio-card, .project-card).motion-waiting { opacity: 1; translate: none; }
+  :is(.portfolio-card, .project-card).motion-enter { --motion-start-opacity: 1; }
+}
+@keyframes reveal-in {
+  from { opacity: var(--motion-start-opacity, 0); translate: 0 var(--motion-distance, 18px); scale: var(--motion-scale, 1); }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes arrive-in { from { translate: 0 7px; } to { translate: 0 0; } }

@@ -6,10 +6,11 @@ import { contactUrl, phases, platforms, services, strengths, whatsappContacts, t
 import { Locale } from './locale';
 import { ProjectArt } from './project-art';
 import { latestProject, projects } from './portfolio-content';
+import { Motion } from './motion';
 
 @Component({
   selector: 'app-landing-page',
-  imports: [DeviceStage, IndustryExplorer, ProjectArt, RouterLink],
+  imports: [DeviceStage, IndustryExplorer, ProjectArt, RouterLink, Motion],
   templateUrl: './landing-page.html',
   styleUrls: ['./landing-page.css', './contact-section.css'],
 })
@@ -17,7 +18,8 @@ export class LandingPage {
   protected readonly locale = inject(Locale);
   protected readonly activePlatform = signal<Platform>('web');
   protected readonly platforms = platforms;
-  protected readonly activeCaption = computed(() => platforms.find((platform) => platform.id === this.activePlatform())!.caption);
+  protected readonly activePlatformIndex = computed(() => platforms.findIndex((platform) => platform.id === this.activePlatform()));
+  protected readonly activeCaption = computed(() => platforms[this.activePlatformIndex()].caption);
   protected readonly selectedProjects = [latestProject, ...projects.filter((project) => ['paxi-go', 'adele', 'quarto'].includes(project.id))];
   protected readonly services = services;
   protected readonly strengths = strengths;
