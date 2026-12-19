@@ -51,14 +51,16 @@ export const latestProject: Project = {
   cover: {
     layout: 'phone', accent: '#68e8d9',
     crops: [
-      { image: 0, sourceWidth: 402, area: [6, 48, 390, 646] },
-      { image: 1, sourceWidth: 402, area: [6, 56, 390, 625] },
+      { image: 0, sourceWidth: 402, area: [4, 24, 394, 770] },
+      { image: 1, sourceWidth: 402, area: [4, 30, 394, 765] },
+      { image: 2, sourceWidth: 402, area: [4, 40, 394, 770] },
     ],
   },
   colors: ['#0a2937', '#128278'],
 };
 
 export const projects: readonly [Project, ...Project[]] = [
+  latestProject,
   {
     id: 'martech', name: 'MARtech', platform: 'web', sector: ['المنازل الذكية', 'Smart homes'],
     description: ['موقع باللغتين العربية والإنجليزية لحلول المنازل الذكية. يتضمّن جولة تفاعلية بين مشاهد الصباح والمساء والمغادرة، وعرضًا ثلاثي الأبعاد يوضّح علاقة المنزل بالمخطط الهندسي، ونموذجًا لطلب استشارة.',
@@ -78,7 +80,6 @@ export const projects: readonly [Project, ...Project[]] = [
     links: [{ label: ['زيارة الموقع', 'Visit website'], url: 'https://www.martecheg.com/' }],
     colors: ['#191e26', '#6e5739'],
   },
-  latestProject,
   {
     id: 'paxi-go', name: 'Paxi Go', platform: 'mobile', sector: ['نقل وتوصيل', 'Transport'],
     description: ['تطبيق يجمع حجز الرحلات وطلب خدمات التوصيل.', 'Ride and delivery requests in one mobile app.'],
@@ -95,7 +96,7 @@ export const projects: readonly [Project, ...Project[]] = [
       layout: 'phone', accent: '#91ebae',
       crops: [
         { image: 0, sourceWidth: 300, area: [47, 294, 204, 328] },
-        { image: 1, sourceWidth: 230, area: [31, 25, 167, 269] },
+        { image: 1, sourceWidth: 230, area: [31, 25, 167, 285] },
       ],
     },
     colors: ['#092a20', '#197854'],
@@ -144,8 +145,9 @@ export const projects: readonly [Project, ...Project[]] = [
     cover: {
       layout: 'phone', accent: '#ff9a5f',
       crops: [
-        { image: 0, sourceWidth: 1536, area: [605, 183, 342, 551] },
-        { image: 1, sourceWidth: 1536, area: [132, 173, 321, 517] },
+        { image: 0, sourceWidth: 1536, area: [605, 183, 342, 625] },
+        { image: 1, sourceWidth: 1536, area: [132, 173, 321, 610] },
+        { image: 0, sourceWidth: 1536, area: [1092, 183, 342, 625] },
       ],
     },
     colors: ['#172d42', '#4b668a'],
@@ -166,8 +168,8 @@ export const projects: readonly [Project, ...Project[]] = [
     cover: {
       layout: 'phone', accent: '#79d9ff',
       crops: [
-        { image: 1, sourceWidth: 230, area: [42, 130, 151, 243] },
-        { image: 2, sourceWidth: 230, area: [39, 46, 154, 247] },
+        { image: 1, sourceWidth: 230, area: [42, 130, 151, 292] },
+        { image: 2, sourceWidth: 230, area: [39, 46, 154, 290] },
       ],
     },
     colors: ['#0c304f', '#147ab5'],
@@ -182,8 +184,9 @@ export const projects: readonly [Project, ...Project[]] = [
     cover: {
       layout: 'phone', accent: '#cedda0',
       crops: [
-        { image: 0, sourceWidth: 1536, area: [1061, 222, 332, 535] },
-        { image: 0, sourceWidth: 1536, area: [596, 222, 332, 535] },
+        { image: 0, sourceWidth: 1536, area: [596, 222, 332, 640] },
+        { image: 0, sourceWidth: 1536, area: [133, 222, 332, 640] },
+        { image: 0, sourceWidth: 1536, area: [1061, 222, 332, 640] },
       ],
     },
     colors: ['#283b30', '#739166'],
@@ -198,8 +201,9 @@ export const projects: readonly [Project, ...Project[]] = [
     cover: {
       layout: 'phone', accent: '#9dcfff',
       crops: [
-        { image: 0, sourceWidth: 1536, area: [597, 202, 345, 556] },
-        { image: 0, sourceWidth: 1536, area: [1027, 202, 345, 556] },
+        { image: 0, sourceWidth: 1536, area: [597, 202, 345, 650] },
+        { image: 0, sourceWidth: 1536, area: [163, 202, 345, 650] },
+        { image: 0, sourceWidth: 1536, area: [1027, 202, 345, 650] },
       ],
     },
     colors: ['#132c53', '#386ccc'],
@@ -214,8 +218,9 @@ export const projects: readonly [Project, ...Project[]] = [
     cover: {
       layout: 'phone', accent: '#a7d9fb',
       crops: [
-        { image: 0, sourceWidth: 1445, area: [955, 167, 360, 580] },
-        { image: 0, sourceWidth: 1445, area: [125, 166, 360, 580] },
+        { image: 0, sourceWidth: 1445, area: [125, 166, 360, 700] },
+        { image: 0, sourceWidth: 1445, area: [540, 166, 360, 700] },
+        { image: 0, sourceWidth: 1445, area: [955, 167, 360, 700] },
       ],
     },
     colors: ['#243749', '#607e9a'],

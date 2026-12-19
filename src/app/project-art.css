@@ -88,45 +88,6 @@
   justify-content: center;
 }
 
-[data-layout='phone'] {
-  gap: clamp(10px, 6cqi, 30px);
-}
-
-[data-layout='phone'] .cover-frame {
-  position: relative;
-  inset: auto;
-  flex: none;
-  width: min(32cqi, 49cqh, 163px);
-  padding: clamp(2px, 1cqh, 5px);
-  padding-top: clamp(5px, 3.6cqh, 10px);
-  border: 1px solid color-mix(in srgb, var(--cover-accent) 52%, #a5aeb4);
-  border-radius: clamp(7px, 5.6cqh, 17px);
-  background: color-mix(in srgb, var(--project-background) 45%, #101219);
-  box-shadow: 0 10px 24px #0d172687, 0 1px 2px #0009, inset 0 1px 0 #fff3;
-  rotate: 5deg;
-  translate: 0 5%;
-}
-
-[data-layout='phone'] .cover-frame-main {
-  rotate: -6deg;
-  translate: 0 -4%;
-}
-
-[data-layout='phone'] .cover-frame::before {
-  position: absolute;
-  top: clamp(1px, 1cqh, 3px);
-  left: 39%;
-  width: 22%;
-  height: clamp(2px, 1.5cqh, 5px);
-  border-radius: 10px;
-  background: #05090d;
-  content: '';
-}
-
-[data-layout='phone'] .cover-crop {
-  border-radius: clamp(4px, 4cqh, 13px);
-}
-
 [data-layout='website'] .cover-frame {
   position: relative;
   inset: auto;

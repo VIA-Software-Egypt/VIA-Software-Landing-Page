@@ -12,7 +12,7 @@ type Filter = 'all' | Platform;
   selector: 'app-projects-page',
   imports: [ProjectArt, RouterLink],
   templateUrl: './projects-page.html',
-  styleUrl: './projects-page.css',
+  styleUrls: ['./projects-page.css', './portfolio-intro.css', './portfolio-cards.css', './portfolio-dialog.css'],
 })
 export class ProjectsPage {
   protected readonly locale = inject(Locale);
@@ -32,6 +32,7 @@ export class ProjectsPage {
   });
   private readonly projectFragment = toSignal(inject(ActivatedRoute).fragment);
   private readonly details = viewChild<ElementRef<HTMLDialogElement>>('details');
+  private readonly dialogContent = viewChild<ElementRef<HTMLElement>>('dialogContent');
   private filterAnimation?: Animation;
 
   constructor() {
@@ -69,6 +70,7 @@ export class ProjectsPage {
   private showProject(project: Project, dialog: HTMLDialogElement): void {
     this.selectedProject.set(project);
     if (!dialog.open) dialog.showModal();
-    dialog.scrollTop = 0;
+    const content = this.dialogContent()?.nativeElement;
+    if (content) content.scrollTop = 0;
   }
 }

@@ -1,0 +1,59 @@
+.project-dialog {
+  width: min(calc(100% - 28px), 700px); max-height: calc(100dvh - 28px);
+  overflow: hidden; padding: 0; border: 1px solid var(--section-border); border-radius: 21px;
+  color: var(--ink); background: var(--section-pearl); box-shadow: 0 24px 90px #18091670;
+  --project-art-height: clamp(220px, 50vw, 340px); --project-art-labels: none;
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .23s, transform .28s, display .28s allow-discrete, overlay .28s allow-discrete;
+}
+.project-dialog[open] { opacity: 1; transform: translateY(0); }
+.project-dialog::backdrop { background: #21131caa; backdrop-filter: blur(7px); }
+.dialog-body { display: flex; flex-direction: column; max-height: calc(100dvh - 30px); }
+.dialog-heading {
+  display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 15px clamp(17px, 4vw, 28px); border-bottom: 1px solid var(--section-border);
+  background: #fff9fc;
+}
+.dialog-heading > div { min-width: 0; }
+.dialog-heading h2 { margin: 4px 0 0; font: 700 clamp(1.6rem, 5vw, 2.3rem)/1.15 'Space Grotesk', Arial, sans-serif; overflow-wrap: anywhere; }
+.dialog-close {
+  position: relative; flex: none; display: grid; place-items: center; padding: 0;
+  width: 46px; height: 46px; border: 1px solid #d9bdcb; border-radius: 50%;
+  background: #f4e7ed; color: var(--wine); cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.dialog-close::before, .dialog-close::after {
+  content: ''; position: absolute; width: 18px; height: 2px; border-radius: 2px;
+  background: currentColor; rotate: 45deg;
+}
+.dialog-close::after { rotate: -45deg; }
+.dialog-close:hover { background: var(--wine); color: #fff; }
+.dialog-content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.dialog-copy { padding: clamp(17px, 4vw, 30px); }
+.dialog-copy > p { margin-bottom: 16px; color: var(--body); }
+.project-features { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.project-features li {
+  border: 1px solid var(--section-border); border-radius: 8px; padding: 6px 10px;
+  color: var(--wine); font-size: .84rem; font-weight: 750;
+}
+.project-links, .project-gallery { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.project-links .button { min-height: 44px; }
+.project-gallery figure {
+  display: flex; flex-direction: column; align-items: center;
+  min-width: 0; flex: 1 1 120px; margin: 0; padding: 12px;
+  border: 1px solid #e4d6df; border-radius: 12px; background: #f1e8ed;
+}
+.project-gallery img {
+  display: block; width: auto; max-width: 100%; height: clamp(190px, 34vw, 275px);
+  object-fit: contain; border-radius: 8px;
+}
+.project-gallery figcaption { margin-top: 9px; color: var(--body); font-size: .78rem; text-align: center; }
+@starting-style { .project-dialog[open] { opacity: 0; transform: translateY(16px); } }
+@media (max-width: 550px) {
+  .project-dialog { width: 100%; max-width: none; margin: auto 0 0; border-radius: 19px 19px 0 0; max-height: calc(100dvh - 20px); }
+  .dialog-body { max-height: calc(100dvh - 22px); }
+  .dialog-heading { padding-block: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-dialog, .dialog-close { transition: none; }
+}
