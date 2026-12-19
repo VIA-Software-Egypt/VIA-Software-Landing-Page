@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
-import { contactUrl } from './landing-content';
+import { contactUrl, whatsappContacts } from './landing-content';
 import { Locale, type Text } from './locale';
 
 interface NavLink {
@@ -13,14 +13,16 @@ interface NavLink {
   selector: 'app-root',
   imports: [RouterLink, RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.css',
+  styleUrls: ['./app.css', './site-footer.css'],
 })
 export class App {
   protected readonly locale = inject(Locale);
   protected readonly contactUrl = contactUrl;
+  protected readonly whatsappContacts = whatsappContacts;
+  protected readonly currentYear = new Date().getFullYear();
   protected readonly menuOpen = signal(false);
   protected readonly links: readonly NavLink[] = [
-    { path: '/', fragment: 'solutions', label: ['الحلول', 'Solutions'] },
+    { path: '/', fragment: 'solutions', label: ['مجالات المشاريع', 'Project ideas'] },
     { path: '/projects', label: ['المشاريع', 'Projects'] },
     { path: '/', fragment: 'approach', label: ['آلية عملنا', 'Our approach'] },
   ];

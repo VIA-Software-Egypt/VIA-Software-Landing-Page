@@ -1,6 +1,6 @@
 @let item = project();
 @let cover = composeCover() ? item.cover : undefined;
-<div class="project-art" dir="ltr" aria-hidden="true" [class.featured-art]="featured()" [attr.data-project]="item.id"
+<div class="project-art" dir="ltr" aria-hidden="true" [attr.data-project]="item.id"
   [style.--project-background]="item.colors[0]" [style.--project-highlight]="item.colors[1]">
   @if (cover) {
     <div class="cover-composition" [attr.data-layout]="cover.layout" [style.--cover-accent]="cover.accent">

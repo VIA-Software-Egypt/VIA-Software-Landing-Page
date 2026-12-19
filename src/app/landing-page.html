@@ -2,10 +2,10 @@
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow">{{ locale.text(['تطوير برمجيات مخصصة', 'Custom software studio']) }}</p>
-      <h1 id="hero-title">{{ locale.text(['أعمالك كلّها.', 'Your business.']) }}<br>{{ locale.text(['تعمل بتناغم.', 'In sync.']) }}</h1>
-      <p class="hero-description">{{ locale.text(['من واجهة المتجر إلى إدارة العمليات، نطوّر برمجيات تناسب طريقة عملك.', 'From the storefront to the back office, we build software around the way you work.']) }}</p>
+      <h1 id="hero-title">{{ locale.text(['من فكرة لديك إلى منتج يستخدمه عملاؤك.', 'From your idea to a product your customers use.']) }}</h1>
+      <p class="hero-description">{{ locale.text(['نساعدك في تحديد ما تحتاجه، ثم نصمّم ونطوّر ونطلق موقعك أو تطبيقك أو نظامك.', 'We help you identify what you need, then design, develop and launch your website, app or system.']) }}</p>
       <div class="hero-actions">
-        <a class="button button-wine" routerLink="/" fragment="solutions">{{ locale.text(['اكتشف الحل المناسب', 'Find your solution']) }}</a>
+        <a class="button button-wine" routerLink="/" fragment="solutions">{{ locale.text(['استكشف مشاريع حسب نشاطك', 'Explore project ideas']) }}</a>
         <a class="button button-outline" routerLink="/" fragment="work">{{ locale.text(['استعرض أعمالنا', 'View our work']) }}</a>
       </div>
     </div>
@@ -29,19 +29,10 @@
       <p class="eyebrow">{{ locale.text(['أعمال مختارة', 'Selected work']) }}</p>
       <h2 id="work-title">{{ locale.text(['مشاريع أنجزناها', 'Software in action.']) }}</h2>
     </div>
-    <article class="featured project">
-      <app-project-art [project]="featured" [featured]="true" [composeCover]="true" />
-      <div class="featured-copy">
-        <p class="eyebrow">{{ locale.text(featured.sector) }}</p>
-        <h3><bdi>{{ featured.name }}</bdi></h3>
-        <p class="project-description">{{ locale.text(featured.description) }}</p>
-        <a class="button button-wine" routerLink="/projects" [fragment]="featured.id">{{ locale.text(['تفاصيل المشروع', 'Explore Medcare']) }}</a>
-      </div>
-    </article>
     <div class="project-grid">
       @for (project of selectedProjects; track project.id) {
         <article class="project project-card">
-          <app-project-art [project]="project" [composeCover]="project.platform === 'mobile'" />
+          <app-project-art [project]="project" [composeCover]="true" />
           <div class="project-summary">
             <p class="eyebrow">{{ locale.text(project.sector) }}</p>
             <h3><a routerLink="/projects" [fragment]="project.id"><bdi>{{ project.name }}</bdi></a></h3>
@@ -92,10 +83,8 @@
         <h2>{{ locale.text(['من الفكرة إلى أول مستخدم', 'From idea to first user.']) }}</h2>
       </div>
       <ol class="phases">
-        @for (phase of phases; track phase.title; let i = $index) {
-          <li><span class="eyebrow" aria-hidden="true">0{{ i + 1 }}</span>
-            <div><h3>{{ locale.text(phase.title) }}</h3><p>{{ locale.text(phase.description) }}</p></div>
-          </li>
+        @for (phase of phases; track phase.title) {
+          <li><h3>{{ locale.text(phase.title) }}</h3><p>{{ locale.text(phase.description) }}</p></li>
         }
       </ol>
     </div>
@@ -104,8 +93,24 @@
 
 <section class="contact section" id="contact" aria-labelledby="contact-title">
   <div class="wrap contact-inner">
-    <h2 id="contact-title">{{ locale.text(['ما المشروع الذي تريد تنفيذه؟', 'What do you want to build?']) }}</h2>
-    <p>{{ locale.text(['أخبرنا عن نشاطك وما ترغب في تطويره.', 'Tell us about your business and the workflow you want to improve.']) }}</p>
-    <a class="button button-wine" [href]="contactUrl">{{ locale.text(['أخبرنا عن مشروعك', 'Tell us about your project']) }}</a>
+    <div class="contact-copy">
+      <h2 id="contact-title">{{ locale.text(['تواصل معنا', 'Contact us']) }}</h2>
+      <p>{{ locale.text(['عندك فكرة لموقع أو تطبيق أو نظام؟ احكِ لنا عنها ونساعدك في الخطوة الأولى.', 'Have an idea for a website, app or system? Tell us about it and we’ll help you take the first step.']) }}</p>
+      <a class="facebook-contact" [href]="contactUrl" target="_blank" rel="noopener noreferrer">{{ locale.text(['تواصل عبر فيسبوك', 'Connect on Facebook']) }}</a>
+    </div>
+    <div class="contact-channels" role="group" [attr.aria-label]="locale.text(['أرقام التواصل عبر واتساب', 'WhatsApp contact numbers'])">
+      @for (contact of whatsappContacts; track contact.url) {
+        <a class="whatsapp-contact" [href]="contact.url" target="_blank" rel="noopener noreferrer"
+          [attr.aria-label]="locale.text(['ابدأ محادثة واتساب على', 'Start a WhatsApp conversation at']) + ' ' + contact.number">
+          <span class="whatsapp-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.7 11.7a8.7 8.7 0 0 1-13 7.6L3 20.6l1.3-4.5a8.7 8.7 0 1 1 16.4-4.4Z"/><path d="M9.1 7.5c-.5-.2-1 .1-1.4.7-1.1 1.7.6 4.6 2.5 6 1.9 1.4 4.3 2.5 5.4.9.5-.6.7-1.1.2-1.4l-2-1-1.1 1c-1.5-.7-2.5-1.7-3.1-3.1l.8-1.1-1.3-2Z"/>
+            </svg>
+          </span>
+          <span class="whatsapp-copy"><span>{{ locale.text(['واتساب', 'WhatsApp']) }}</span><bdi dir="ltr">{{ contact.number }}</bdi></span>
+          <span class="contact-arrow" aria-hidden="true"></span>
+        </a>
+      }
+    </div>
   </div>
 </section>

@@ -9,7 +9,7 @@
       @for (link of links; track link.label) {
         <a [routerLink]="link.path" [fragment]="link.fragment">{{ locale.text(link.label) }}</a>
       }
-      <a class="nav-contact" routerLink="/" fragment="contact">{{ locale.text(['تواصل معنا', 'Talk to VIA']) }}</a>
+      <a class="nav-contact" routerLink="/" fragment="contact">{{ locale.text(['تواصل معنا', 'Contact us']) }}</a>
     </nav>
     <div class="header-actions">
       <button class="language-button" type="button" (click)="locale.toggle()"
@@ -40,7 +40,7 @@
       }
     </nav>
     <div class="drawer-bottom">
-      <a class="button button-rose" routerLink="/" fragment="contact" (click)="drawer.close()">{{ locale.text(['أخبرنا عن مشروعك', 'Tell us about your project']) }}</a>
+      <a class="button button-rose" routerLink="/" fragment="contact" (click)="drawer.close()">{{ locale.text(['تواصل معنا', 'Contact us']) }}</a>
       <button class="language-button" type="button" (click)="locale.toggle()"
         [attr.lang]="locale.language() === 'ar' ? 'en' : 'ar'">{{ locale.text(['English', 'العربية']) }}</button>
     </div>
@@ -51,12 +51,32 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <a class="wordmark" routerLink="/" aria-label="VIA Software Egypt">
-      <img src="brand/via-logo-3d.png" width="1774" height="887" loading="lazy" alt="">
-    </a>
-    <nav [attr.aria-label]="locale.text(['روابط VIA', 'VIA links'])">
-      <a routerLink="/projects">{{ locale.text(['جميع المشاريع', 'All projects']) }}</a>
-      <a [href]="contactUrl">Facebook</a>
-    </nav>
+    <div class="footer-brand">
+      <a class="wordmark" routerLink="/" aria-label="VIA Software Egypt">
+        <img src="brand/via-logo-3d.png" width="1774" height="887" loading="lazy" alt="">
+      </a>
+      <p>{{ locale.text(['نصمّم ونطوّر مواقع وتطبيقات وأنظمة مخصصة تناسب أعمالك.', 'We design and develop websites, apps and custom systems for your business.']) }}</p>
+    </div>
+    <div class="footer-column">
+      <h2>{{ locale.text(['استكشف الموقع', 'Explore']) }}</h2>
+      <nav [attr.aria-label]="locale.text(['روابط الموقع', 'Site links'])">
+        <a routerLink="/">{{ locale.text(['الرئيسية', 'Home']) }}</a>
+        @for (link of links; track link.label) {
+          <a [routerLink]="link.path" [fragment]="link.fragment">{{ locale.text(link.label) }}</a>
+        }
+        <a routerLink="/" fragment="contact">{{ locale.text(['تواصل معنا', 'Contact us']) }}</a>
+      </nav>
+    </div>
+    <div class="footer-column footer-contact">
+      <h2>{{ locale.text(['تواصل معنا', 'Contact us']) }}</h2>
+      @for (contact of whatsappContacts; track contact.url) {
+        <a [href]="contact.url" target="_blank" rel="noopener noreferrer"><span>{{ locale.text(['واتساب', 'WhatsApp']) }}</span> <bdi dir="ltr">{{ contact.number }}</bdi></a>
+      }
+      <a [href]="contactUrl" target="_blank" rel="noopener noreferrer">Facebook</a>
+    </div>
+    <div class="footer-bottom">
+      <p dir="ltr">© {{ currentYear }} VIA Software Egypt</p>
+      <a routerLink="/" fragment="contact">{{ locale.text(['ناقش مشروعك معنا', 'Discuss your project']) }} <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
 </footer>

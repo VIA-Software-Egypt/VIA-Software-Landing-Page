@@ -38,7 +38,7 @@
   position: absolute;
   right: 7%;
   bottom: 12%;
-  width: 54%;
+  width: min(54%, 130cqh);
   padding: clamp(2px, 1cqi, 5px);
   border: 1px solid #fff7;
   border-radius: clamp(5px, 2.8cqi, 13px);
@@ -52,7 +52,7 @@
   top: 11%;
   right: auto;
   left: 9%;
-  width: 77%;
+  width: min(77%, 114cqh);
   rotate: -6deg;
 }
 
@@ -73,12 +73,12 @@
 .project-art[data-project='adele'] .cover-frame-main {
   left: 13%;
   top: 7%;
-  width: 54%;
+  width: min(54%, 82cqh);
 }
 
 .project-art[data-project='adele'] .cover-frame:not(.cover-frame-main) {
   bottom: 16%;
-  width: 56%;
+  width: min(56%, 125cqh);
 }
 
 [data-layout='phone'],

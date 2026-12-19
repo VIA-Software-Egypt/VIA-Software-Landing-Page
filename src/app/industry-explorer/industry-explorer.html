@@ -1,9 +1,9 @@
 <section class="industry section" id="solutions" aria-labelledby="industry-title">
   <div class="wrap">
     <div class="section-header">
-      <p class="eyebrow">{{ locale.text(['حلول حسب النشاط', 'Solutions by industry']) }}</p>
+      <p class="eyebrow">{{ locale.text(['مشاريع حسب النشاط', 'Projects by industry']) }}</p>
       <h2 id="industry-title">{{ locale.text(['ما مجال نشاطك؟', 'What business are you in?']) }}</h2>
-      <p>{{ locale.text(['اختر مجال نشاطك للتعرّف على الحلول التي يمكننا تطويرها لك.', 'Choose your industry to see what we could build for you.']) }}</p>
+      <p>{{ locale.text(['اختر مجال نشاطك للتعرّف على المشاريع التي يمكننا تطويرها لك.', 'Choose your industry to explore projects we can build for you.']) }}</p>
     </div>
 
     <div class="industry-control" role="group" [attr.aria-label]="locale.text(['اختر مجال نشاطك', 'Choose your industry'])">
@@ -25,23 +25,96 @@
 
       <div class="workspace-scene" aria-hidden="true">
         <span class="workspace-orbits"></span>
-        <div class="workspace">
-          <div class="workspace-bar"><i></i><i></i><i></i><strong>{{ locale.text(industry().workspace) }}</strong></div>
-          <div class="workspace-layout">
-            <div class="workspace-nav">
-              @for (item of industry().navigation; track item; let i = $index) { <span [class.active]="i === 0">{{ locale.text(item) }}</span> }
-            </div>
-            <div class="workspace-main">
-              <div class="workspace-heading">
-                <strong>{{ locale.text(industry().navigation[0]) }}</strong><span>{{ locale.text(industry().action) }}</span>
-              </div>
-              @for (row of industry().rows; track row[0]) {
-                <div class="workspace-row"><i></i><div><strong>{{ locale.text(row[0]) }}</strong><small>{{ locale.text(row[1]) }}</small></div></div>
+        <div class="workspace" [attr.data-industry]="industry().id">
+          @for (active of [industry()]; track active.id) {
+            <div class="workspace-preview" animate.enter="workspace-enter">
+              @if (active.id !== 'clinics') {
+                <div class="preview-top">
+                  <strong>{{ locale.text(active.workspace) }}</strong>
+                  <span>{{ locale.text(active.action) }}</span>
+                </div>
+              }
+              @switch (active.id) {
+                @case ('retail') {
+                  <div class="retail-preview">
+                    <div class="retail-catalog">
+                      <div class="catalog-search">{{ locale.text(['ابحث عن منتج...', 'Search products...']) }}</div>
+                      <div class="catalog-grid">
+                        @for (product of retailProducts; track product.image) {
+                          <div class="catalog-product">
+                            <div class="product-thumb"><img [src]="product.image" alt=""></div>
+                            <strong>{{ locale.text(product.name) }}</strong><small>{{ product.price }} {{ locale.text(['ج.م', 'EGP']) }}</small>
+                          </div>
+                        }
+                      </div>
+                    </div>
+                    <div class="retail-cart">
+                      <strong>{{ locale.text(['الطلب الحالي', 'Current order']) }}</strong>
+                      @for (product of retailProducts; track product.image) {
+                        <div class="cart-line"><span>{{ locale.text(product.name) }}</span><b>{{ product.price }}</b></div>
+                      }
+                      <div class="cart-total"><small>{{ locale.text(['الإجمالي', 'Total']) }}</small><b>1,470 {{ locale.text(['ج.م', 'EGP']) }}</b></div>
+                      <span class="cart-pay">{{ locale.text(['إتمام الدفع', 'Checkout']) }}</span>
+                    </div>
+                  </div>
+                }
+                @case ('restaurants') {
+                  <div class="kitchen-preview">
+                    @for (column of kitchenColumns; track column.title) {
+                      <div class="kitchen-column">
+                        <div class="kitchen-status"><i></i><strong>{{ locale.text(column.title) }}</strong></div>
+                        @for (ticket of column.tickets; track ticket.name) {
+                          <div class="kitchen-ticket">
+                            <div><strong>{{ locale.text(ticket.name) }}</strong><bdi>{{ ticket.time }}</bdi></div>
+                            <small>{{ locale.text(ticket.dish) }}</small>
+                          </div>
+                        }
+                      </div>
+                    }
+                  </div>
+                }
+                @case ('schools') {
+                  <div class="school-preview">
+                    <div class="school-summary">
+                      <strong>{{ locale.text(['الصف السادس', 'Grade 6']) }}</strong><span>{{ locale.text(['الحضور اليوم', 'Attendance today']) }} <b>96%</b></span>
+                    </div>
+                    <div class="schedule-grid">
+                      @for (day of schoolDays; track day) { <span class="schedule-day">{{ locale.text(day) }}</span> }
+                      @for (row of schoolClasses; track $index) {
+                        @for (lesson of row; track $index) { <span class="schedule-lesson">{{ locale.text(lesson) }}</span> }
+                      }
+                    </div>
+                  </div>
+                }
+                @case ('clinics') {
+                  <app-project-art [project]="clinicProject" [composeCover]="true" />
+                }
+                @case ('other') {
+                  <div class="operations-preview">
+                    <div class="operations-metrics">
+                      <div><small>{{ locale.text(['المهام المفتوحة', 'Open tasks']) }}</small><strong>28</strong></div>
+                      <div><small>{{ locale.text(['المهام المكتملة', 'Completed']) }}</small><strong>54</strong></div>
+                      <div><small>{{ locale.text(['قيد المراجعة', 'In review']) }}</small><strong>9</strong></div>
+                    </div>
+                    <div class="operations-lower">
+                      <div class="operations-chart"><strong>{{ locale.text(['نشاط الفريق', 'Team activity']) }}</strong>
+                        <div class="chart-bars">
+                          @for (bar of operationBars; track $index) { <i [style.height.%]="bar"></i> }
+                        </div>
+                      </div>
+                      <div class="operations-queue"><strong>{{ locale.text(['الموافقات', 'Approvals']) }}</strong>
+                        <span><i></i>{{ locale.text(['طلب شراء', 'Purchase request']) }}</span>
+                        <span><i></i>{{ locale.text(['مراجعة تقرير', 'Report review']) }}</span>
+                        <span><i></i>{{ locale.text(['اعتماد مهمة', 'Task approval']) }}</span>
+                      </div>
+                    </div>
+                  </div>
+                }
               }
             </div>
-          </div>
+          }
         </div>
-        <span class="eyebrow scene-caption">{{ locale.text(['نموذج توضيحي', 'Illustrative workspace']) }}</span>
+        <span class="eyebrow scene-caption">{{ industry().id === 'clinics' ? 'Medcare' : locale.text(['نموذج توضيحي', 'Illustrative workspace']) }}</span>
       </div>
     </div>
 

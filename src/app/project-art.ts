@@ -9,7 +9,6 @@ import type { Project } from './portfolio-content';
 })
 export class ProjectArt {
   readonly project = input.required<Project>();
-  readonly featured = input(false);
   readonly composeCover = input(false);
   protected readonly locale = inject(Locale);
 }

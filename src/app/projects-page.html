@@ -45,9 +45,6 @@
             <p class="card-platform">{{ locale.text(platformNames[project.platform]) }}</p>
             <h2><bdi>{{ project.name }}</bdi></h2>
             <p class="card-sector">{{ locale.text(project.sector) }}</p>
-            @if (project.id === latestProject.id) {
-              <p class="card-description">{{ locale.text(project.description) }}</p>
-            }
             <div class="card-links" role="group" [attr.aria-label]="locale.text(['روابط المشروع', 'Project links'])">
               <a class="project-open" [href]="'projects#' + project.id" aria-haspopup="dialog" aria-controls="project-dialog"
                 [attr.aria-label]="locale.text(['تفاصيل', 'Details for']) + ' ' + project.name"

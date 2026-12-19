@@ -1,6 +1,10 @@
 import type { Text } from './locale';
 
 export const contactUrl = 'https://www.facebook.com/share/1FufxzgFVV/';
+export const whatsappContacts = [
+  { number: '010 9810 3777', url: 'https://wa.me/201098103777' },
+  { number: '010 6903 3838', url: 'https://wa.me/201069033838' },
+] as const;
 
 export const platforms = [
   { id: 'mobile', label: ['الهاتف', 'Mobile'], caption: ['تابع حالة طلبك خطوة بخطوة.', 'Follow the order as its status changes.'] },
@@ -13,8 +17,7 @@ export type Platform = (typeof platforms)[number]['id'];
 interface Industry {
   id: string; label: Text; accent: string; tint: string; angle: string;
   title: Text; description: Text; features: readonly Text[];
-  workspace: Text; navigation: readonly [Text, ...Text[]]; action: Text;
-  rows: readonly (readonly [title: Text, detail: Text])[];
+  workspace: Text; action: Text;
 }
 
 export const industries: readonly Industry[] = [
@@ -23,40 +26,35 @@ export const industries: readonly Industry[] = [
     title: ['المخزون والمبيعات والطلبات في مكان واحد', 'Stock, sales and orders. In sync.'],
     description: ['تعرّف على المنتجات الأكثر مبيعًا وتلك التي تحتاج إلى إعادة التزويد في الفروع والمتجر الإلكتروني.', 'See what’s selling and what needs restocking across your store and online shop.'],
     features: [['نقاط البيع والمخزون', 'Point of sale & inventory'], ['متجر إلكتروني', 'Online storefront'], ['تقارير المبيعات والفروع', 'Sales & branch reporting']],
-    workspace: ['لوحة إدارة المتجر', 'Retail workspace'], navigation: [['نظرة عامة', 'Overview'], ['الطلبات', 'Orders'], ['المخزون', 'Stock']], action: ['بيع جديد', 'New sale'],
-    rows: [[['الطلبات الجديدة', 'New orders'], ['عبر الإنترنت وفي الفروع', 'Online and in store']], [['المخزون', 'Inventory'], ['تنبيهات قرب نفاد المخزون', 'Low-stock alerts']], [['المبيعات', 'Sales'], ['كل الفروع', 'Across branches']]],
+    workspace: ['نقاط البيع', 'Point of sale'], action: ['بيع جديد', 'New sale'],
   },
   {
     id: 'restaurants', label: ['المطاعم', 'Restaurants'], accent: '#8a472e', tint: '#fae2d6', angle: '8deg',
     title: ['من تسجيل طلب الطاولة إلى المطبخ', 'One order, from table to kitchen.'],
     description: ['أتح لطاقم الصالة والمطبخ وفريق التوصيل متابعة الطلب نفسه لحظة بلحظة.', 'Keep the floor, kitchen and delivery team working from the same order.'],
     features: [['قوائم طعام برمز QR وطلبات الطاولات', 'QR menus & table orders'], ['شاشة المطبخ ونقاط البيع', 'Kitchen display & POS'], ['تتبّع الاستلام والتوصيل', 'Pickup & delivery tracking']],
-    workspace: ['لوحة إدارة المطعم', 'Restaurant workspace'], navigation: [['الصالة', 'Floor'], ['المطبخ', 'Kitchen'], ['التوصيل', 'Delivery']], action: ['طلب جديد', 'New order'],
-    rows: [[['الطاولة ٤', 'Table 04'], ['تم استلام الطلب', 'Order received']], [['المطبخ', 'Kitchen'], ['يجري تحضير الوجبات', 'Preparing meals']], [['الاستلام', 'Pickup'], ['جاهز للاستلام', 'Ready for collection']]],
+    workspace: ['شاشة المطبخ', 'Kitchen display'], action: ['طلب جديد', 'New order'],
   },
   {
     id: 'schools', label: ['المدارس', 'Schools'], accent: '#4c6960', tint: '#dcece2', angle: '-6deg',
     title: ['تواصل مستمر بين المدرسة والأسرة', 'Connect school and home.'],
     description: ['يدير المعلّم فصوله، ويتابع وليّ الأمر حضور الطالب ونتائجه من مكان واحد.', 'Give staff a place to manage classes and parents a clear view of progress.'],
     features: [['الحضور وتنبيهات أولياء الأمور', 'Attendance & parent alerts'], ['الواجبات والامتحانات', 'Assignments & exams'], ['بوابات للطلاب وأولياء الأمور', 'Parent and student portals']],
-    workspace: ['لوحة إدارة المدرسة', 'School workspace'], navigation: [['الفصول', 'Classes'], ['الحضور', 'Attendance'], ['النتائج', 'Results']], action: ['تسجيل الحضور', 'Take attendance'],
-    rows: [[['جدول الفصول', 'Class schedule'], ['حصص اليوم', 'Today’s lessons']], [['الحضور', 'Attendance'], ['جاهز للمراجعة', 'Ready to review']], [['الواجبات', 'Assignments'], ['واجبات هذا الأسبوع', 'Due this week']]],
+    workspace: ['جدول الحصص', 'Class schedule'], action: ['تسجيل الحضور', 'Attendance'],
   },
   {
     id: 'clinics', label: ['العيادات', 'Clinics'], accent: '#51477e', tint: '#e8e1f7', angle: '9deg',
     title: ['من الحجز إلى المتابعة', 'From booking to follow-up.'],
     description: ['اجمع المواعيد وطلبات المرضى ومهام فريق العيادة في نظام واحد.', 'Bring appointments, patient requests and staff workflows together.'],
     features: [['حجز المواعيد والخدمات', 'Appointment & service booking'], ['تطبيقات للمرضى والفريق', 'Patient and staff apps'], ['متابعة الطلبات والنتائج', 'Request & results tracking']],
-    workspace: ['لوحة إدارة العيادة', 'Clinic workspace'], navigation: [['المواعيد', 'Calendar'], ['الطلبات', 'Requests'], ['المرضى', 'Patients']], action: ['حجز زيارة', 'Book a visit'],
-    rows: [[['المواعيد', 'Appointments'], ['زيارات اليوم', 'Today’s visits']], [['طلبات الخدمات', 'Service requests'], ['في انتظار المراجعة', 'Awaiting review']], [['المتابعات', 'Follow-ups'], ['جاهزة للجدولة', 'Ready to schedule']]],
+    workspace: ['تطبيق الرعاية الصحية', 'Healthcare app'], action: ['حجز زيارة', 'Book a visit'],
   },
   {
     id: 'other', label: ['أنشطة أخرى', 'Other business'], accent: '#46667c', tint: '#ddeaf4', angle: '-5deg',
     title: ['نظام يلائم آلية عملك', 'Software around the way you work.'],
     description: ['ابدأ بالعملية التي تستغرق معظم وقت فريقك. نحدّد معك الأدوار والمهام والأدوات اللازمة.', 'Start with the process that takes the most time. We’ll map the people, tasks and tools involved.'],
     features: [['سير العمل والموافقات', 'Workflow & approvals'], ['بوابات للعملاء أو الموظفين', 'Customer or staff portals'], ['تقارير وربط الأنظمة', 'Reports & integrations']],
-    workspace: ['لوحة إدارة العمليات', 'Operations workspace'], navigation: [['نظرة عامة', 'Overview'], ['المهام', 'Tasks'], ['التقارير', 'Reports']], action: ['مهمة جديدة', 'Create task'],
-    rows: [[['المهام الواردة', 'Task inbox'], ['مهام فريقك', 'Assigned to your team']], [['الموافقات', 'Approvals'], ['في انتظار المراجعة', 'Waiting for review']], [['التقارير', 'Reports'], ['نشاط كل فريق', 'Activity by team']]],
+    workspace: ['لوحة إدارة العمليات', 'Operations workspace'], action: ['مهمة جديدة', 'Create task'],
   },
 ];
 

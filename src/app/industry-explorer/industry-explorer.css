@@ -22,32 +22,19 @@
 .feature-list li::before { content: ''; display: block; height: 5px; width: 5px; border-radius: 50%; background: var(--wine); flex: 0 0 5px; }
 .workspace-scene {
   position: relative; display: grid; place-items: center; align-self: stretch; overflow: hidden;
-  padding: 32px 10% 49px; min-width: 0; isolation: isolate; perspective: 950px;
-  background: linear-gradient(125deg, #6f3454, var(--section-deep));
+  padding: 35px 7% 49px; min-width: 0; isolation: isolate; perspective: 950px;
+  background: radial-gradient(ellipse at 70% 25%, #fff3, transparent 60%), linear-gradient(145deg, transparent, #170c1a95);
+  background-color: color-mix(in srgb, var(--accent), #2a1626 22%);
+  transition: background-color .47s ease;
 }
 .workspace-scene::before { content: ''; position: absolute; inset: -12% -8%; z-index: -1; background: radial-gradient(ellipse, #a977985e, transparent 69%); }
 .workspace-orbits { position: absolute; z-index: -1; width: 85%; aspect-ratio: 1; opacity: .6; border-radius: 50%; background: repeating-radial-gradient(circle, transparent 0 32px, #b48a9a55 33px 34px); mask-image: radial-gradient(ellipse, #000 28%, transparent 70%); }
 .workspace {
-  width: 100%; min-width: 0; font-size: clamp(7px, .9vw, 13px); overflow: hidden; border-radius: .9em;
-  min-height: 20em; background: var(--white); color: var(--ink); box-shadow: 0 24px 55px #100b144f;
+  width: 100%; min-width: 0; font-size: clamp(8px, .95vw, 13px); overflow: hidden; border-radius: 1.1em;
+  background: var(--white); color: var(--ink); box-shadow: 0 24px 55px #100b146b, 0 0 0 1px #fff5;
   transform: rotateX(-4deg) rotateY(var(--angle)); transition: transform .47s cubic-bezier(.22,.7,.22,1);
 }
-.workspace-bar { display: flex; gap: .55em; align-items: center; min-height: 3em; padding: 0 .9em; background: var(--tint); white-space: nowrap; }
-.workspace-bar i { width: .42em; height: .42em; background: #a08b98; border-radius: 50%; }
-.workspace-bar i:first-child { background: var(--accent); }
-.workspace-bar strong { margin-inline-start: .65em; font-weight: 800; }
-.workspace-layout { display: grid; grid-template-columns: 23% 77%; min-height: 17em; }
-.workspace-nav { padding: .6em; background: #f3eff1; }
-.workspace-nav span { display: block; padding: .56em .42em; color: var(--body); font-size: .85em; border-radius: .3em; }
-.workspace-nav .active { background: var(--tint); color: var(--accent); font-weight: 800; }
-.workspace-main { padding: 1.2em; min-width: 0; }
-.workspace-heading { display: flex; justify-content: space-between; gap: .5em; align-items: center; margin-bottom: 1em; }
-.workspace-heading strong { font-family: var(--display); font-size: 1.85em; letter-spacing: -.05em; }
-.workspace-heading span { background: var(--accent); color: var(--white); padding: .6em .7em; white-space: nowrap; border-radius: .4em; font-size: .75em; font-weight: 800; }
-.workspace-row { display: flex; align-items: center; gap: .7em; padding: .51em .73em; margin-top: .66em; border-radius: .5em; background: #f4f0f2; }
-.workspace-row i { width: 1em; height: 1em; border-radius: 50%; background: var(--tint); flex: 0 0 1em; }
-.workspace-row strong, .workspace-row small { display: block; }
-.workspace-row small { color: var(--body); margin-top: .12em; }
+.workspace[data-industry='clinics'] { --project-art-height: clamp(220px, 26vw, 320px); --project-art-labels: none; }
 .scene-caption { position: absolute; inset-inline-start: 12px; bottom: 9px; margin: 0; color: #f6e6ef; background: var(--section-deep); padding: 4px 9px; border-radius: 4px; }
 .industry-cta { margin-top: 20px; }
 
@@ -59,8 +46,9 @@
   .industry-copy h3 { margin: 8px 0 12px; font-size: clamp(1.45rem, 6vw, 2.1rem); }
   .industry-description { font-size: .86rem; }
   .feature-list { margin-top: 19px; }
-  .workspace-scene { padding: 18px 10% 40px; }
-  .workspace { font-size: clamp(8px, 2.2vw, 12px); }
+  .workspace-scene { padding: 24px 6% 42px; }
+  .workspace { font-size: clamp(8px, 2.5vw, 12px); }
+  .workspace[data-industry='clinics'] { --project-art-height: clamp(185px, 56vw, 290px); }
 
 }
-@media (prefers-reduced-motion: reduce) { .workspace, .industry-control button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .workspace, .industry-control button, .workspace-scene { transition: none; } }
