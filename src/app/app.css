@@ -1,19 +1,9 @@
 :host { display:block; }
-.site-header { background:#f3eef0; border-bottom:1px solid #dfd5d9; }
-.header-inner { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:84px; }
 .wordmark { position:relative; display:block; flex:none; height:44px; aspect-ratio:1200 / 512; overflow:hidden; }
 /* The original 1774 × 887 artwork has transparent margins around the mark. */
 .wordmark img { position:absolute; width:147.833%; height:auto; max-width:none; left:-24.25%; top:-48.047%; }
-.header-inner .wordmark { height:76px; }
-.drawer-top .wordmark { height:44px; }
-.navigation, .header-actions { display:flex; gap:clamp(18px, 3vw, 40px); align-items:center; }
-.navigation a { display:inline-flex; align-items:center; color:var(--wine); text-decoration:none; font-size:.95rem; font-weight:800; min-height:44px; }
-.navigation a:hover { text-decoration:underline; text-underline-offset:5px; }
-.navigation .nav-contact { padding-inline:15px; border:1px solid #baa7b0; border-radius:10px; }
-.header-actions { gap:8px; }
 .language-button, .menu-button, .drawer-close { min-width:44px; min-height:44px; border:1px solid #c8b7c1; border-radius:12px; background:transparent; color:var(--wine); cursor:pointer; font-weight:800; }
 .language-button { padding-inline:10px; font-size:.82rem; }
-.menu-button { display:none; }
 .drawer {
   --enter:calc(100% + 10px);
   inset-block:10px auto; inset-inline:auto 10px; margin:0;
@@ -40,14 +30,6 @@
 .drawer-bottom .language-button { color:inherit; border-color:#d9b4c358; }
 .drawer-bottom .button { min-height:44px; padding-inline:10px; font-size:.82rem; text-align:center; }
 @keyframes link-in { from { opacity:0; translate:0 16px; } }
-@media (max-width:820px) {
-  .header-inner { min-height:70px; gap:12px; }
-  .header-inner .wordmark { height:62px; }
-  .navigation { display:none; }
-  .menu-button { display:grid; place-content:center; justify-items:end; gap:4px; background:var(--wine); border-color:var(--wine); }
-  .menu-button span { display:block; width:16px; height:1px; background:#fff5fa; }
-  .menu-button span:nth-child(2) { width:11px; }
-}
 @media (max-width:600px) { .drawer::backdrop { backdrop-filter:none; background:#180b16b5; } }
 @media (prefers-reduced-motion:reduce) {
   .drawer, .drawer::backdrop { transition:none; }

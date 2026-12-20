@@ -13,10 +13,10 @@
       <app-device-stage [activePlatform]="activePlatform()" />
       <div class="platform-control" dir="ltr" [style.--platform-index]="activePlatformIndex()" [attr.aria-label]="locale.text(['اختر المنصة', 'Explore VIA across platforms'])" role="group">
         @for (platform of platforms; track platform.id) {
-          <button type="button" [attr.aria-pressed]="activePlatform() === platform.id" (click)="activePlatform.set(platform.id)">{{ locale.text(platform.label) }}</button>
+          <button type="button" [attr.aria-pressed]="activePlatform() === platform.id" (click)="selectPlatform(platform.id)">{{ locale.text(platform.label) }}</button>
         }
       </div>
-      <p class="platform-caption" aria-live="polite">
+      <p class="platform-caption" [attr.aria-live]="hasSelectedPlatform() ? 'polite' : 'off'">
         @for (caption of [activeCaption()]; track caption) {
           <span animate.enter="caption-enter">{{ locale.text(caption) }}</span>
         }
