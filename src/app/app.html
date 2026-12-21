@@ -50,14 +50,14 @@
 <main id="main" tabindex="-1"><router-outlet /></main>
 
 <footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div class="footer-brand" appMotion="reveal">
+  <div class="wrap footer-inner" appMotion="section">
+    <div class="footer-brand motion-group">
       <a class="wordmark" routerLink="/" aria-label="VIA Software Egypt">
         <img src="brand/via-logo-3d.png" width="1774" height="887" loading="lazy" alt="">
       </a>
       <p>{{ locale.text(['نصمّم ونطوّر مواقع وتطبيقات وأنظمة مخصصة تناسب أعمالك.', 'We design and develop websites, apps and custom systems for your business.']) }}</p>
     </div>
-    <div class="footer-column" appMotion="reveal" style="--motion-delay: 55ms">
+    <div class="footer-column motion-group" style="--motion-group-order: 1">
       <h2>{{ locale.text(['استكشف الموقع', 'Explore']) }}</h2>
       <nav [attr.aria-label]="locale.text(['روابط الموقع', 'Site links'])">
         <a routerLink="/">{{ locale.text(['الرئيسية', 'Home']) }}</a>
@@ -67,7 +67,7 @@
         <a routerLink="/" fragment="contact">{{ locale.text(['تواصل معنا', 'Contact us']) }}</a>
       </nav>
     </div>
-    <div class="footer-column footer-contact" appMotion="reveal" style="--motion-delay: 110ms">
+    <div class="footer-column footer-contact motion-group" style="--motion-group-order: 2">
       <h2>{{ locale.text(['تواصل معنا', 'Contact us']) }}</h2>
       <a routerLink="/" fragment="contact">{{ locale.text(['تواصل عبر واتساب', 'Connect on WhatsApp']) }}</a>
       <a [href]="contactUrl" target="_blank" rel="noopener noreferrer">Facebook</a>

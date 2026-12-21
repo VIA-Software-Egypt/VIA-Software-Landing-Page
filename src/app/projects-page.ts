@@ -63,6 +63,7 @@ export class ProjectsPage {
 
     const previous = new Map<string, DOMRect>();
     for (const card of grid.querySelectorAll<HTMLElement>('.portfolio-card')) {
+      if (card.classList.contains('motion-pending')) continue;
       const rect = card.getBoundingClientRect();
       if (rect.bottom > 0 && rect.top < view.innerHeight) previous.set(card.id, rect);
     }

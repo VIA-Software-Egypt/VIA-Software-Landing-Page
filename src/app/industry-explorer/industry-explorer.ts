@@ -5,10 +5,11 @@ import { industries } from '../landing-content';
 import { ProjectArt } from '../project-art';
 import { latestProject } from '../portfolio-content';
 import { Motion } from '../motion';
+import { MotionTitle } from '../motion-title';
 
 @Component({
   selector: 'app-industry-explorer',
-  imports: [RouterLink, ProjectArt, Motion],
+  imports: [RouterLink, ProjectArt, Motion, MotionTitle],
   templateUrl: './industry-explorer.html',
   styleUrls: ['./industry-explorer.css', './industry-previews.css', './industry-workspaces.css'],
 })

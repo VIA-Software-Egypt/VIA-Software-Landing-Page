@@ -1,18 +1,18 @@
 <section class="industry section" id="solutions" aria-labelledby="industry-title">
-  <div class="wrap">
-    <div class="section-header" appMotion="reveal">
-      <p class="eyebrow">{{ locale.text(['مشاريع حسب النشاط', 'Projects by industry']) }}</p>
-      <h2 id="industry-title">{{ locale.text(['ما مجال نشاطك؟', 'What business are you in?']) }}</h2>
-      <p>{{ locale.text(['اختر مجال نشاطك للتعرّف على المشاريع التي يمكننا تطويرها لك.', 'Choose your industry to explore projects we can build for you.']) }}</p>
+  <div class="wrap" appMotion="section">
+    <div class="section-header">
+      <p class="eyebrow motion-label">{{ locale.text(['مشاريع حسب النشاط', 'Projects by industry']) }}</p>
+      <h2 id="industry-title" [appMotionTitle]="locale.text(['ما مجال نشاطك؟', 'What business are you in?'])"></h2>
+      <p class="motion-copy">{{ locale.text(['اختر مجال نشاطك للتعرّف على المشاريع التي يمكننا تطويرها لك.', 'Choose your industry to explore projects we can build for you.']) }}</p>
     </div>
 
-    <div class="industry-control" appMotion="reveal" role="group" [attr.aria-label]="locale.text(['اختر مجال نشاطك', 'Choose your industry'])">
+    <div class="industry-control motion-group" style="--motion-group-order: 1" role="group" [attr.aria-label]="locale.text(['اختر مجال نشاطك', 'Choose your industry'])">
       @for (option of industries; track option.id; let i = $index) {
         <button type="button" [attr.aria-pressed]="i === activeIndex()" (click)="activeIndex.set(i)">{{ locale.text(option.label) }}</button>
       }
     </div>
 
-    <div class="industry-panel" appMotion="reveal" [style.--accent]="industry().accent" [style.--tint]="industry().tint"
+    <div class="industry-panel motion-group" style="--motion-group-order: 2" [style.--accent]="industry().accent" [style.--tint]="industry().tint"
       [style.--angle]="industry().angle">
       <div class="industry-copy" aria-live="polite">
         @for (active of [industry()]; track active.id) {
@@ -122,6 +122,6 @@
       </div>
     </div>
 
-    <a class="button button-wine industry-cta" appMotion="reveal" routerLink="/" fragment="contact">{{ locale.text(['ناقش مشروعك معنا', 'Discuss my project']) }}</a>
+    <a class="button button-wine industry-cta motion-group" style="--motion-group-order: 3" routerLink="/" fragment="contact">{{ locale.text(['ناقش مشروعك معنا', 'Discuss my project']) }}</a>
   </div>
 </section>

@@ -1,9 +1,9 @@
 <section class="portfolio-intro" appMotion="ambient" aria-labelledby="portfolio-title">
-  <div class="wrap intro-inner">
+  <div class="wrap intro-inner motion-compact" appMotion="section">
     <div class="intro-copy">
-      <a class="back-link" routerLink="/" fragment="work">{{ locale.text(['الأعمال المختارة', 'Selected work']) }}</a>
-      <h1 id="portfolio-title">{{ locale.text(['مشاريع', 'Projects by']) }} <bdi>VIA</bdi></h1>
-      <p>{{ locale.text(['تطبيقات ومنصات طوّرناها للرعاية الصحية والنقل والتجارة وإدارة العمليات.', 'Apps and platforms we built for healthcare, transport, commerce and operations.']) }}</p>
+      <a class="back-link motion-label" routerLink="/" fragment="work">{{ locale.text(['الأعمال المختارة', 'Selected work']) }}</a>
+      <h1 id="portfolio-title" class="motion-heading">{{ locale.text(['مشاريع', 'Projects by']) }} <bdi>VIA</bdi></h1>
+      <p class="motion-copy">{{ locale.text(['تطبيقات ومنصات طوّرناها للرعاية الصحية والنقل والتجارة وإدارة العمليات.', 'Apps and platforms we built for healthcare, transport, commerce and operations.']) }}</p>
     </div>
     <div class="intro-visual" aria-hidden="true" dir="ltr">
       <span class="visual-orbit"></span>
@@ -21,24 +21,23 @@
   <span class="portfolio-ribbon ribbon-bottom" appMotion="ambient" aria-hidden="true"></span>
   <span class="portfolio-shape shape-diamond" appMotion="ambient" aria-hidden="true"></span>
   <span class="portfolio-shape shape-ring" appMotion="ambient" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="portfolio-toolbar" appMotion="reveal">
-      <div class="filters" role="group" [attr.aria-label]="locale.text(['تصفية المشاريع حسب المنصة', 'Filter projects by platform'])">
+  <div class="wrap" appMotion="section">
+    <div class="portfolio-toolbar">
+      <div class="filters motion-group" role="group" [attr.aria-label]="locale.text(['تصفية المشاريع حسب المنصة', 'Filter projects by platform'])">
         @for (option of filters; track option.id) {
           <button type="button" [attr.aria-pressed]="filter() === option.id" (click)="selectFilter(option.id, grid)">
             {{ locale.text(option.label) }}
           </button>
         }
       </div>
-      <p class="result-count" role="status">
+      <p class="result-count motion-group" style="--motion-group-order: 1" role="status">
         {{ locale.text(['عدد النتائج', 'Results']) }} <b>{{ visibleProjects().length }}</b>
       </p>
     </div>
 
     <div #grid class="portfolio-grid">
       @for (project of visibleProjects(); track project.id; let i = $index) {
-        <article class="portfolio-card" appMotion="reveal" [id]="project.id" [class.latest-card]="project.id === latestProject.id"
-          [style.--motion-delay]="(i % 2) * 60 + 'ms'">
+        <article class="portfolio-card" appMotion="card" [id]="project.id" [class.latest-card]="project.id === latestProject.id">
           <div class="card-art">
             <app-project-art [project]="project" [composeCover]="true" [eager]="i < 2" />
             @if (project.id === latestProject.id) {
@@ -63,7 +62,7 @@
       }
     </div>
 
-    <div class="portfolio-contact" appMotion="reveal">
+    <div class="portfolio-contact motion-group" style="--motion-group-order: 2">
       <a class="button button-wine" routerLink="/" fragment="contact">{{ locale.text(['أخبرنا عن مشروعك', 'Tell us about your project']) }}</a>
     </div>
   </div>

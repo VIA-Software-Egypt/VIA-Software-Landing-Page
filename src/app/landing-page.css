@@ -15,15 +15,8 @@
 .platform-caption { margin:7px 0 0; min-height:24px; text-align:center; color:#665560; font-size:.83rem; }
 .directory-cta { display:flex; justify-content:center; padding-top:28px; }
 @media (prefers-reduced-motion:no-preference) {
-  .hero-copy > * { animation:hero-copy-in .45s cubic-bezier(.22, 1, .36, 1) backwards; }
-  .hero-copy h1 { animation-delay:40ms; }
-  .hero-description { animation-delay:90ms; }
-  .hero-actions { animation-delay:120ms; }
-  .hero-showcase { animation:hero-stage-in .65s cubic-bezier(.22, 1, .36, 1) backwards; }
   .caption-enter { display:inline-block; animation:caption-in .25s ease-out; }
 }
-@keyframes hero-copy-in { from { translate:0 8px; } to { translate:0 0; } }
-@keyframes hero-stage-in { from { translate:0 14px; scale:.985; } to { translate:0 0; scale:1; } }
 @keyframes caption-in { from { opacity:.55; translate:0 4px; } to { opacity:1; translate:0 0; } }
 @media (max-width:760px) {
   .hero { display:flex; min-height:0; flex-direction:column; align-items:stretch; gap:25px; padding-block:30px 28px; }

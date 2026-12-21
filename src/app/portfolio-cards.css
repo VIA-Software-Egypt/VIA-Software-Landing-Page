@@ -3,7 +3,7 @@
   position: relative; display: flex; flex-direction: column; min-width: 0; background: #fffcfc;
   border: 1px solid #dfd0d9; border-radius: 19px; overflow: hidden; scroll-margin-top: 18px;
   box-shadow: 0 10px 28px #40122b0b;
-  transition: border-color .25s, transform .25s cubic-bezier(.22, 1, .36, 1);
+  transition: border-color .25s, transform .25s cubic-bezier(.22, 1, .36, 1), box-shadow .32s ease;
 }
 .portfolio-card.latest-card { border-color: #ba8ca3; }
 .latest-tag {

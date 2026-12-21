@@ -1,4 +1,4 @@
-import { afterNextRender, Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { afterNextRender, Component, computed, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DeviceStage } from './device-stage/device-stage';
 import { IndustryExplorer } from './industry-explorer/industry-explorer';
@@ -7,12 +7,13 @@ import { Locale } from './locale';
 import { ProjectArt } from './project-art';
 import { latestProject, projects } from './portfolio-content';
 import { Motion } from './motion';
+import { MotionTitle } from './motion-title';
 
 @Component({
   selector: 'app-landing-page',
-  imports: [DeviceStage, IndustryExplorer, ProjectArt, RouterLink, Motion],
+  imports: [DeviceStage, IndustryExplorer, ProjectArt, RouterLink, Motion, MotionTitle],
   templateUrl: './landing-page.html',
-  styleUrls: ['./landing-page.css', './contact-section.css'],
+  styleUrls: ['./landing-page.css', './hero-motion.css', './contact-section.css'],
 })
 export class LandingPage {
   protected readonly locale = inject(Locale);
@@ -28,24 +29,55 @@ export class LandingPage {
   protected readonly contactUrl = contactUrl;
   protected readonly whatsappContacts = whatsappContacts;
 
+  private readonly showcase = viewChild.required<ElementRef<HTMLElement>>('showcase');
   private platformRotation?: ReturnType<typeof setInterval>;
 
   constructor() {
+    const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      if (this.hasSelectedPlatform()) return;
+      const showcase = this.showcase().nativeElement;
+      const document = showcase.ownerDocument;
+      const view = document.defaultView;
+      if (!view) return;
 
-      this.platformRotation = setInterval(() => {
-        const nextIndex = (this.activePlatformIndex() + 1) % this.platforms.length;
-        this.activePlatform.set(this.platforms[nextIndex].id);
-      }, 2000);
+      const reducedMotion = view.matchMedia('(prefers-reduced-motion: reduce)');
+      let inView = typeof IntersectionObserver === 'undefined';
+      const syncRotation = () => {
+        if (!inView || document.hidden || reducedMotion.matches || this.hasSelectedPlatform()) {
+          this.stopPlatformRotation();
+        } else {
+          this.platformRotation ??= setInterval(() => {
+            const nextIndex = (this.activePlatformIndex() + 1) % this.platforms.length;
+            this.activePlatform.set(this.platforms[nextIndex].id);
+          }, 2000);
+        }
+      };
+      const observer = inView ? undefined : new IntersectionObserver(([entry]) => {
+        inView = entry.intersectionRatio >= .15;
+        syncRotation();
+      }, { threshold: .15 });
+      observer?.observe(showcase);
+      document.addEventListener('visibilitychange', syncRotation);
+      reducedMotion.addEventListener('change', syncRotation);
+      syncRotation();
+
+      destroyRef.onDestroy(() => {
+        observer?.disconnect();
+        document.removeEventListener('visibilitychange', syncRotation);
+        reducedMotion.removeEventListener('change', syncRotation);
+        this.stopPlatformRotation();
+      });
     });
-
-    inject(DestroyRef).onDestroy(() => clearInterval(this.platformRotation));
   }
 
   protected selectPlatform(platform: Platform): void {
-    clearInterval(this.platformRotation);
     this.hasSelectedPlatform.set(true);
+    this.stopPlatformRotation();
     this.activePlatform.set(platform);
+  }
+
+  private stopPlatformRotation(): void {
+    clearInterval(this.platformRotation);
+    this.platformRotation = undefined;
   }
 }
